@@ -29,7 +29,7 @@ class GenderPolicy
      */
     public function create(User $user): bool
     {
-        return $user->can(PermissionsEnum::GENDER_STORE->value);
+        return $user->can(PermissionsEnum::GENDER_CREATE->value);
     }
 
     /**

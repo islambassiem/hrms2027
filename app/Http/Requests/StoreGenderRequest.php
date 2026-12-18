@@ -16,7 +16,7 @@ class StoreGenderRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return request()->user()?->can(PermissionsEnum::GENDER_STORE->value) ?? false;
+        return request()->user()?->can(PermissionsEnum::GENDER_CREATE->value) ?? false;
     }
 
     /**

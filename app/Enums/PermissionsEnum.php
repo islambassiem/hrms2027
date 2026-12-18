@@ -4,8 +4,23 @@ namespace App\Enums;
 
 enum PermissionsEnum: string
 {
-    case GENDER_VIEW_ANY = 'gender view any';
-    case GENDER_STORE = 'gender store';
-    case GENDER_UPDATE = 'gender update';
-    case GENDER_DELETE = 'gender delete';
+    case GENDER_VIEW_ANY = 'view any gender';
+
+    case GENDER_VIEW = 'view a gender';
+
+    case GENDER_CREATE = 'create a gender';
+
+    case GENDER_UPDATE = 'update a gender';
+
+    case GENDER_DELETE = 'delete a gender';
+
+    case COUNTRY_VIEW_ANY = 'view any country';
+
+    case COUNTRY_VIEW = 'view a country';
+
+    case COUNTRY_CREATE = 'create a country';
+
+    case COUNTRY_UPDATE = 'update a country';
+
+    case COUNTRY_DELETE = 'delete a country';
 }
