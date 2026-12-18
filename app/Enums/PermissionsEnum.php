@@ -23,4 +23,14 @@ enum PermissionsEnum: string
     case COUNTRY_UPDATE = 'update a country';
 
     case COUNTRY_DELETE = 'delete a country';
+
+    case MARITAL_STATUS_VIEW_ANY = 'view any marital status';
+
+    case MARITAL_STATUS_VIEW = 'view a marital status';
+
+    case MARITAL_STATUS_CREATE = 'create a marital status';
+
+    case MARITAL_STATUS_UPDATE = 'update a marital status';
+
+    case MARITAL_STATUS_DELETE = 'delete a marital status';
 }

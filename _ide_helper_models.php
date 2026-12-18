@@ -55,6 +55,19 @@ namespace App\Models{
 	class Gender extends \Eloquent {}
 }
 
+namespace App\Models{
+/**
+ * @property-read \App\Models\User|null $creator
+ * @property-read \App\Models\User|null $editor
+ * @property-read mixed|null $name
+ * @method static \Database\Factories\MaritalStatusFactory factory($count = null, $state = [])
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|MaritalStatus newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|MaritalStatus newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|MaritalStatus query()
+ */
+	class MaritalStatus extends \Eloquent {}
+}
+
 namespace App\Models\Tests\Feature\Models{
 /**
  * @method static \Illuminate\Database\Eloquent\Builder<static>|DeleteModelActionTest newModelQuery()

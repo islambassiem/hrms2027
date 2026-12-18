@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
             RolesAndPermissionsSeeder::class,
             GenderSeeder::class,
             CountrySeeder::class,
+            MaritalStatusSeeder::class,
         ]);
     }
 }
