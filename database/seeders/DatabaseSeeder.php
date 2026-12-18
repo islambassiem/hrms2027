@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
             GenderSeeder::class,
             CountrySeeder::class,
             MaritalStatusSeeder::class,
+            ReligionSeeder::class,
         ]);
     }
 }

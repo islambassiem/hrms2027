@@ -68,6 +68,19 @@ namespace App\Models{
 	class MaritalStatus extends \Eloquent {}
 }
 
+namespace App\Models{
+/**
+ * @property-read \App\Models\User|null $creator
+ * @property-read \App\Models\User|null $editor
+ * @property-read mixed|null $name
+ * @method static \Database\Factories\ReligionFactory factory($count = null, $state = [])
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Religion newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Religion newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Religion query()
+ */
+	class Religion extends \Eloquent {}
+}
+
 namespace App\Models\Tests\Feature\Models{
 /**
  * @method static \Illuminate\Database\Eloquent\Builder<static>|DeleteModelActionTest newModelQuery()
@@ -75,6 +88,15 @@ namespace App\Models\Tests\Feature\Models{
  * @method static \Illuminate\Database\Eloquent\Builder<static>|DeleteModelActionTest query()
  */
 	class DeleteModelActionTest extends \Eloquent {}
+}
+
+namespace App\Models\Tests\Feature\Models{
+/**
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ReligionTest newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ReligionTest newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ReligionTest query()
+ */
+	class ReligionTest extends \Eloquent {}
 }
 
 namespace App\Models{

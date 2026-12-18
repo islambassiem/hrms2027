@@ -33,4 +33,14 @@ enum PermissionsEnum: string
     case MARITAL_STATUS_UPDATE = 'update a marital status';
 
     case MARITAL_STATUS_DELETE = 'delete a marital status';
+
+    case RELIGION_VIEW_ANY = 'view any religion';
+
+    case RELIGION_VIEW = 'view a religion';
+
+    case RELIGION_CREATE = 'create a religion';
+
+    case RELIGION_UPDATE = 'update a religion';
+
+    case RELIGION_DELETE = 'delete a religion';
 }
