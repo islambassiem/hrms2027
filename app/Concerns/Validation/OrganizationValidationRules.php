@@ -37,7 +37,7 @@ trait OrganizationValidationRules
             'id_number' => ['required', 'numeric', 'digits:10'],
             'cr_number' => ['required', 'numeric', 'digits:10'],
             'code' => ['nullable', 'string', 'min:1', 'max:10'],
-            'sort_order' => ['nullable', 'numeric', 'digits:1'],
+            'sort_order' => ['nullable', 'numeric', 'digits_between:1,2'],
         ];
     }
 }

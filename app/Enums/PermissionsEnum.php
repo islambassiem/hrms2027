@@ -64,6 +64,7 @@ enum PermissionsEnum: string
     case CATEGORY_DELETE = 'delete a category';
 
     case ORGANIZATION_VIEW_ALL = 'view all organizations';
+
     case ORGANIZATION_VIEW = 'view an organization';
 
     case ORGANIZATION_CREATE = 'create an organization';
@@ -71,5 +72,15 @@ enum PermissionsEnum: string
     case ORGANIZATION_UPDATE = 'update an organization';
 
     case ORGANIZATION_DELETE = 'delete an organization';
+
+    case ORGANIZATIONAL_UNIT_VIEW_ALL = 'view all organizational_units';
+
+    case ORGANIZATIONAL_UNIT_VIEW = 'view an organizational_units';
+
+    case ORGANIZATIONAL_UNIT_CREATE = 'create an organizational_units';
+
+    case ORGANIZATIONAL_UNIT_UPDATE = 'update an organizational_units';
+
+    case ORGANIZATIONAL_UNIT_DELETE = 'delete an organizational_units';
 
 }
