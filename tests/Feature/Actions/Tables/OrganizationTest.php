@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\ValidationException;
 
+use function Pest\Laravel\assertDatabaseCount;
 use function Pest\Laravel\assertDatabaseMissing;
 
 it('creates an organization model', function (): void {
@@ -20,7 +21,12 @@ it('creates an organization model', function (): void {
         'data' => OrganizationData::from($payload),
     ])->handle();
 
-    expect($created)->toBeInstanceOf(Organization::class);
+    expect($created)
+        ->toBeInstanceOf(Organization::class)
+        ->exists->toBeTrue()
+        ->getAttributes()->toMatchArray($payload->getAttributes());
+
+    assertDatabaseCount('organizations', 1);
 });
 
 it('fails to create an organization model when required fields are missing', function (array $overrides): void {
@@ -30,16 +36,7 @@ it('fails to create an organization model when required fields are missing', fun
         'data' => OrganizationData::from($organization),
     ])->handle())->toThrow(ValidationException::class);
 
-})->with([
-    'missing English name' => [['name_en' => null]],
-    'missing Arabic name' => [['name_ar' => null]],
-    'missing ID number' => [['id_number' => null]],
-    'ID number less than 10 digits' => [['id_number' => '123456789']],
-    'ID number more than 10 digits' => [['id_number' => '123456789123']],
-    'missing CR number' => [['cr_number' => null]],
-    'CR number less than 10 digits' => [['cr_number' => '123456789']],
-    'CR number more than 10 digits' => [['cr_number' => '123456789123']],
-]);
+})->with('missing required organization fields');
 
 it('updates an organization model', function (): void {
     $organization = Organization::factory()->create();
@@ -50,7 +47,12 @@ it('updates an organization model', function (): void {
         'organization' => $organization,
     ])->handle();
 
-    expect($updated)->toBeInstanceOf(Organization::class);
+    expect($updated)
+        ->toBeInstanceOf(Organization::class)
+        ->exists->toBeTrue()
+        ->getAttributes()->toMatchArray($payload->getAttributes());
+
+    assertDatabaseCount('organizations', 1);
 });
 
 it('fails to update a organization model when required fields are missing', function (array $overrides): void {
@@ -61,16 +63,7 @@ it('fails to update a organization model when required fields are missing', func
         'organization' => Organization::factory()->create(),
     ])->handle())->toThrow(ValidationException::class);
 
-})->with([
-    'missing English name' => [['name_en' => null]],
-    'missing Arabic name' => [['name_ar' => null]],
-    'missing ID number' => [['id_number' => null]],
-    'ID number less than 10 digits' => [['id_number' => '123456789']],
-    'ID number more than 10 digits' => [['id_number' => '123456789123']],
-    'missing CR number' => [['cr_number' => null]],
-    'CR number less than 10 digits' => [['cr_number' => '123456789']],
-    'CR number more than 10 digits' => [['cr_number' => '123456789123']],
-]);
+})->with('missing required organization fields');
 
 it('deletes an organization model', function (): void {
     $organization = Organization::factory()->create();
@@ -104,3 +97,14 @@ it('fails to delete a gender model when it is referenced', function (): void {
         Schema::dropIfExists('temporary_organization_references');
     }
 });
+
+dataset('missing required organization fields', [
+    'missing English name' => [['name_en' => null]],
+    'missing Arabic name' => [['name_ar' => null]],
+    'missing ID number' => [['id_number' => null]],
+    'ID number less than 10 digits' => [['id_number' => '123456789']],
+    'ID number more than 10 digits' => [['id_number' => '123456789123']],
+    'missing CR number' => [['cr_number' => null]],
+    'CR number less than 10 digits' => [['cr_number' => '123456789']],
+    'CR number more than 10 digits' => [['cr_number' => '123456789123']],
+]);

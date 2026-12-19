@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\ValidationException;
 
+use function Pest\Laravel\assertDatabaseCount;
 use function Pest\Laravel\assertDatabaseMissing;
 
 it('creates a category model', function (): void {
@@ -20,7 +21,12 @@ it('creates a category model', function (): void {
         'data' => CategoryData::from($payload),
     ])->handle();
 
-    expect($created)->toBeInstanceOf(Category::class);
+    expect($created)
+        ->toBeInstanceOf(Category::class)
+        ->exists->toBeTrue()
+        ->getAttributes()->toMatchArray($payload->getAttributes());
+
+    assertDatabaseCount('categories', 1);
 });
 
 it('fails to create a category model when required fields are missing', function (array $overrides): void {
@@ -30,10 +36,7 @@ it('fails to create a category model when required fields are missing', function
         'data' => CategoryData::from($gender),
     ])->handle())->toThrow(ValidationException::class);
 
-})->with([
-    'missing English name' => [['name_en' => null]],
-    'missing Arabic name' => [['name_ar' => null]],
-]);
+})->with('missing required category fields');
 
 it('updates a category model', function (): void {
     $category = Category::factory()->create();
@@ -41,10 +44,15 @@ it('updates a category model', function (): void {
 
     $updated = resolve(UpdateCategoryAction::class, [
         'data' => CategoryData::from($payload),
-        'gender' => $category,
+        'category' => $category,
     ])->handle();
 
-    expect($updated)->toBeInstanceOf(Category::class);
+    expect($updated)
+        ->toBeInstanceOf(Category::class)
+        ->exists->toBeTrue()
+        ->getAttributes()->toMatchArray($payload->getAttributes());
+
+    assertDatabaseCount('categories', 1);
 });
 
 it('fails to update a category model when required fields are missing', function (array $overrides): void {
@@ -55,10 +63,7 @@ it('fails to update a category model when required fields are missing', function
         'category' => Category::factory()->create(),
     ])->handle())->toThrow(ValidationException::class);
 
-})->with([
-    'missing English name' => [['name_en' => null]],
-    'missing Arabic name' => [['name_ar' => null]],
-]);
+})->with('missing required category fields');
 
 it('deletes a category model', function (): void {
     $gender = Category::factory()->create();
@@ -92,3 +97,8 @@ it('fails to delete a category model when it is referenced', function (): void {
         Schema::dropIfExists('temporary_category_references');
     }
 });
+
+dataset('missing required category fields', [
+    'missing English name' => [['name_en' => null]],
+    'missing Arabic name' => [['name_ar' => null]],
+]);

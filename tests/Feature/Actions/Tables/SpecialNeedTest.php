@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\ValidationException;
 
+use function Pest\Laravel\assertDatabaseCount;
 use function Pest\Laravel\assertDatabaseMissing;
 
 it('creates a special need model', function (): void {
@@ -20,7 +21,12 @@ it('creates a special need model', function (): void {
         'data' => SpecialNeedData::from($payload),
     ])->handle();
 
-    expect($created)->toBeInstanceOf(SpecialNeed::class);
+    expect($created)
+        ->toBeInstanceOf(SpecialNeed::class)
+        ->exists->toBeTrue()
+        ->getAttributes()->toMatchArray($payload->getAttributes());
+
+    assertDatabaseCount('special_needs', 1);
 });
 
 it('fails to create a special need model when required fields are missing', function (array $overrides): void {
@@ -30,10 +36,7 @@ it('fails to create a special need model when required fields are missing', func
         'data' => SpecialNeedData::from($gender),
     ])->handle())->toThrow(ValidationException::class);
 
-})->with([
-    'missing English name' => [['name_en' => null]],
-    'missing Arabic name' => [['name_ar' => null]],
-]);
+})->with('missing required special need fields');
 
 it('updates a gender model', function (): void {
     $need = SpecialNeed::factory()->create();
@@ -41,10 +44,15 @@ it('updates a gender model', function (): void {
 
     $updated = resolve(UpdateSpecialNeedAction::class, [
         'data' => SpecialNeedData::from($payload),
-        'gender' => $need,
+        'need' => $need,
     ])->handle();
 
-    expect($updated)->toBeInstanceOf(SpecialNeed::class);
+    expect($updated)
+        ->toBeInstanceOf(SpecialNeed::class)
+        ->exists->toBeTrue()
+        ->getAttributes()->toMatchArray($payload->getAttributes());
+
+    assertDatabaseCount('special_needs', 1);
 });
 
 it('fails to update a special need model when required fields are missing', function (array $overrides): void {
@@ -55,10 +63,7 @@ it('fails to update a special need model when required fields are missing', func
         'need' => SpecialNeed::factory()->create(),
     ])->handle())->toThrow(ValidationException::class);
 
-})->with([
-    'missing English name' => [['name_en' => null]],
-    'missing Arabic name' => [['name_ar' => null]],
-]);
+})->with('missing required special need fields');
 
 it('deletes a gender model', function (): void {
     $need = SpecialNeed::factory()->create();
@@ -92,3 +97,8 @@ it('fails to delete a gender model when it is referenced', function (): void {
         Schema::dropIfExists('temporary_special_need_references');
     }
 });
+
+dataset('missing required special need fields', [
+    'missing English name' => [['name_en' => null]],
+    'missing Arabic name' => [['name_ar' => null]],
+]);

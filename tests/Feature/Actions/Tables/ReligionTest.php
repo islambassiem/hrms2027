@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\ValidationException;
 
+use function Pest\Laravel\assertDatabaseCount;
 use function Pest\Laravel\assertDatabaseMissing;
 
 it('creates a religion model', function (): void {
@@ -20,7 +21,12 @@ it('creates a religion model', function (): void {
         'data' => ReligionData::from($payload),
     ])->handle();
 
-    expect($created)->toBeInstanceOf(Religion::class);
+    expect($created)
+        ->toBeInstanceOf(Religion::class)
+        ->exists->toBeTrue()
+        ->getAttributes()->toMatchArray($payload->getAttributes());
+
+    assertDatabaseCount('religions', 1);
 });
 
 it('fails to create a religion model when required fields are missing', function (array $overrides): void {
@@ -30,10 +36,7 @@ it('fails to create a religion model when required fields are missing', function
         'data' => ReligionData::from($religion),
     ])->handle())->toThrow(ValidationException::class);
 
-})->with([
-    'missing English name' => [['name_en' => null]],
-    'missing Arabic name' => [['name_ar' => null]],
-]);
+})->with('missing required religion fields');
 
 it('updates a religion model', function (): void {
     $religion = Religion::factory()->create();
@@ -44,7 +47,12 @@ it('updates a religion model', function (): void {
         'religion' => $religion,
     ])->handle();
 
-    expect($updated)->toBeInstanceOf(Religion::class);
+    expect($updated)
+        ->toBeInstanceOf(Religion::class)
+        ->exists->toBeTrue()
+        ->getAttributes()->toMatchArray($payload->getAttributes());
+
+    assertDatabaseCount('religions', 1);
 });
 
 it('fails to update a religion model when required fields are missing', function (array $overrides): void {
@@ -55,10 +63,7 @@ it('fails to update a religion model when required fields are missing', function
         'religion' => Religion::factory()->create(),
     ])->handle())->toThrow(ValidationException::class);
 
-})->with([
-    'missing English name' => [['name_en' => null]],
-    'missing Arabic name' => [['name_ar' => null]],
-]);
+})->with('missing required religion fields');
 
 it('deletes a religion model', function (): void {
     $religion = Religion::factory()->create();
@@ -92,3 +97,8 @@ it('fails to delete a religion model when it is referenced', function (): void {
         Schema::dropIfExists('temporary_religion_references');
     }
 });
+
+dataset('missing required religion fields', [
+    'missing English name' => [['name_en' => null]],
+    'missing Arabic name' => [['name_ar' => null]],
+]);

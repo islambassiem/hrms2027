@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\ValidationException;
 
+use function Pest\Laravel\assertDatabaseCount;
 use function Pest\Laravel\assertDatabaseMissing;
 
 it('creates a gender model', function (): void {
@@ -20,7 +21,12 @@ it('creates a gender model', function (): void {
         'data' => GenderData::from($payload),
     ])->handle();
 
-    expect($created)->toBeInstanceOf(Gender::class);
+    expect($created)
+        ->toBeInstanceOf(Gender::class)
+        ->exists->toBeTrue()
+        ->getAttributes()->toMatchArray($payload->getAttributes());
+
+    assertDatabaseCount('genders', 1);
 });
 
 it('fails to create a gender model when required fields are missing', function (array $overrides): void {
@@ -30,10 +36,7 @@ it('fails to create a gender model when required fields are missing', function (
         'data' => GenderData::from($gender),
     ])->handle())->toThrow(ValidationException::class);
 
-})->with([
-    'missing English name' => [['name_en' => null]],
-    'missing Arabic name' => [['name_ar' => null]],
-]);
+})->with('missing required gender fields');
 
 it('updates a gender model', function (): void {
     $gender = Gender::factory()->create();
@@ -44,7 +47,12 @@ it('updates a gender model', function (): void {
         'gender' => $gender,
     ])->handle();
 
-    expect($updated)->toBeInstanceOf(Gender::class);
+    expect($updated)
+        ->toBeInstanceOf(Gender::class)
+        ->exists->toBeTrue()
+        ->getAttributes()->toMatchArray($payload->getAttributes());
+
+    assertDatabaseCount('genders', 1);
 });
 
 it('fails to update a gender model when required fields are missing', function (array $overrides): void {
@@ -55,10 +63,7 @@ it('fails to update a gender model when required fields are missing', function (
         'gender' => Gender::factory()->create(),
     ])->handle())->toThrow(ValidationException::class);
 
-})->with([
-    'missing English name' => [['name_en' => null]],
-    'missing Arabic name' => [['name_ar' => null]],
-]);
+})->with('missing required gender fields');
 
 it('deletes a gender model', function (): void {
     $gender = Gender::factory()->create();
@@ -92,3 +97,8 @@ it('fails to delete a gender model when it is referenced', function (): void {
         Schema::dropIfExists('temporary_gender_references');
     }
 });
+
+dataset('missing required gender fields', [
+    'missing English name' => [['name_en' => null]],
+    'missing Arabic name' => [['name_ar' => null]],
+]);

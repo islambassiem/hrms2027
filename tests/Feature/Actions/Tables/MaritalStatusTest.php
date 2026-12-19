@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\ValidationException;
 
+use function Pest\Laravel\assertDatabaseCount;
 use function Pest\Laravel\assertDatabaseMissing;
 
 it('creates a marital status model', function (): void {
@@ -20,7 +21,12 @@ it('creates a marital status model', function (): void {
         'data' => MaritalStatusData::from($payload),
     ])->handle();
 
-    expect($created)->toBeInstanceOf(MaritalStatus::class);
+    expect($created)
+        ->toBeInstanceOf(MaritalStatus::class)
+        ->exists->toBeTrue()
+        ->getAttributes()->toMatchArray($payload->getAttributes());
+
+    assertDatabaseCount('marital_statuses', 1);
 });
 
 it('fails to create a marital status model when required fields are missing', function (array $overrides): void {
@@ -30,10 +36,7 @@ it('fails to create a marital status model when required fields are missing', fu
         'data' => MaritalStatusData::from($maritalStatus),
     ])->handle())->toThrow(ValidationException::class);
 
-})->with([
-    'missing English name' => [['name_en' => null]],
-    'missing Arabic name' => [['name_ar' => null]],
-]);
+})->with('missing required marital status fields');
 
 it('updates a marital status model', function (): void {
     $status = MaritalStatus::factory()->create();
@@ -44,7 +47,12 @@ it('updates a marital status model', function (): void {
         'status' => $status,
     ])->handle();
 
-    expect($updated)->toBeInstanceOf(MaritalStatus::class);
+    expect($updated)
+        ->toBeInstanceOf(MaritalStatus::class)
+        ->exists->toBeTrue()
+        ->getAttributes()->toMatchArray($payload->getAttributes());
+
+    assertDatabaseCount('marital_statuses', 1);
 });
 
 it('fails to update a marital status model when required fields are missing', function (array $overrides): void {
@@ -55,10 +63,7 @@ it('fails to update a marital status model when required fields are missing', fu
         'status' => MaritalStatus::factory()->create(),
     ])->handle())->toThrow(ValidationException::class);
 
-})->with([
-    'missing English name' => [['name_en' => null]],
-    'missing Arabic name' => [['name_ar' => null]],
-]);
+})->with('missing required marital status fields');
 
 it('deletes a marital status model', function (): void {
     $status = MaritalStatus::factory()->create();
@@ -92,3 +97,8 @@ it('fails to delete a gender model when it is referenced', function (): void {
         Schema::dropIfExists('temporary_marital_status_references');
     }
 });
+
+dataset('missing required marital status fields', [
+    'missing English name' => [['name_en' => null]],
+    'missing Arabic name' => [['name_ar' => null]],
+]);

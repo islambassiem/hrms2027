@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\ValidationException;
 
+use function Pest\Laravel\assertDatabaseCount;
 use function Pest\Laravel\assertDatabaseMissing;
 
 it('creates a country model', function (): void {
@@ -20,7 +21,12 @@ it('creates a country model', function (): void {
         'data' => CountryData::from($payload),
     ])->handle();
 
-    expect($created)->toBeInstanceOf(Country::class);
+    expect($created)
+        ->toBeInstanceOf(Country::class)
+        ->exists->toBeTrue()
+        ->getAttributes()->toMatchArray($payload->getAttributes());
+
+    assertDatabaseCount('countries', 1);
 });
 
 it('fails to create a country model when required fields are missing', function (array $overrides): void {
@@ -30,10 +36,7 @@ it('fails to create a country model when required fields are missing', function 
         'data' => CountryData::from($country),
     ])->handle())->toThrow(ValidationException::class);
 
-})->with([
-    'missing English name' => [['name_en' => null]],
-    'missing Arabic name' => [['name_ar' => null]],
-]);
+})->with('missing required country fields');
 
 it('updates a country model', function (): void {
     $country = Country::factory()->create();
@@ -44,7 +47,12 @@ it('updates a country model', function (): void {
         'country' => $country,
     ])->handle();
 
-    expect($updated)->toBeInstanceOf(Country::class);
+    expect($updated)
+        ->toBeInstanceOf(Country::class)
+        ->exists->toBeTrue()
+        ->getAttributes()->toMatchArray($payload->getAttributes());
+
+    assertDatabaseCount('countries', 1);
 });
 
 it('fails to update a country model when required fields are missing', function (array $overrides): void {
@@ -55,10 +63,7 @@ it('fails to update a country model when required fields are missing', function 
         'country' => Country::factory()->create(),
     ])->handle())->toThrow(ValidationException::class);
 
-})->with([
-    'missing English name' => [['name_en' => null]],
-    'missing Arabic name' => [['name_ar' => null]],
-]);
+})->with('missing required country fields');
 
 it('deletes a country model', function (): void {
     $country = Country::factory()->create();
@@ -92,3 +97,8 @@ it('fails to delete a country model when it is referenced', function (): void {
         Schema::dropIfExists('temporary_country_references');
     }
 });
+
+dataset('missing required country fields', [
+    'missing English name' => [['name_en' => null]],
+    'missing Arabic name' => [['name_ar' => null]],
+]);
