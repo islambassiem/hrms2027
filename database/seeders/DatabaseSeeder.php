@@ -23,6 +23,7 @@ class DatabaseSeeder extends Seeder
             ReligionSeeder::class,
             SpecialNeedSeeder::class,
             CategorySeeder::class,
+            OrganizationSeeder::class,
         ]);
     }
 }
