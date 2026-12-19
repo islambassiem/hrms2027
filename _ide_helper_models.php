@@ -16,6 +16,19 @@ namespace App\Models{
  * @property-read \App\Models\User|null $creator
  * @property-read \App\Models\User|null $editor
  * @property-read mixed|null $name
+ * @method static \Database\Factories\CategoryFactory factory($count = null, $state = [])
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Category newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Category newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Category query()
+ */
+	class Category extends \Eloquent {}
+}
+
+namespace App\Models{
+/**
+ * @property-read \App\Models\User|null $creator
+ * @property-read \App\Models\User|null $editor
+ * @property-read mixed|null $name
  * @method static \Database\Factories\CountryFactory factory($count = null, $state = [])
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Country newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Country newQuery()
@@ -81,22 +94,17 @@ namespace App\Models{
 	class Religion extends \Eloquent {}
 }
 
-namespace App\Models\Tests\Feature\Models{
+namespace App\Models{
 /**
- * @method static \Illuminate\Database\Eloquent\Builder<static>|DeleteModelActionTest newModelQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|DeleteModelActionTest newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|DeleteModelActionTest query()
+ * @property-read \App\Models\User|null $creator
+ * @property-read \App\Models\User|null $editor
+ * @property-read mixed|null $name
+ * @method static \Database\Factories\SpecialNeedFactory factory($count = null, $state = [])
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|SpecialNeed newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|SpecialNeed newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|SpecialNeed query()
  */
-	class DeleteModelActionTest extends \Eloquent {}
-}
-
-namespace App\Models\Tests\Feature\Models{
-/**
- * @method static \Illuminate\Database\Eloquent\Builder<static>|ReligionTest newModelQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|ReligionTest newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|ReligionTest query()
- */
-	class ReligionTest extends \Eloquent {}
+	class SpecialNeed extends \Eloquent {}
 }
 
 namespace App\Models{

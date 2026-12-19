@@ -53,4 +53,13 @@ enum PermissionsEnum: string
     case SPECIAL_NEED_UPDATE = 'update a special need';
 
     case SPECIAL_NEED_DELETE = 'delete a special need';
+
+    case CATEGORY_VIEW_ALL = 'view all categories';
+    case CATEGORY_VIEW = 'view a category';
+
+    case CATEGORY_CREATE = 'create a category';
+
+    case CATEGORY_UPDATE = 'update a category';
+
+    case CATEGORY_DELETE = 'delete a category';
 }
