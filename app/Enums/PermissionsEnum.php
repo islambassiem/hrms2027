@@ -43,4 +43,14 @@ enum PermissionsEnum: string
     case RELIGION_UPDATE = 'update a religion';
 
     case RELIGION_DELETE = 'delete a religion';
+
+    case SPECIAL_NEED_VIEW_ANY = 'view any special need';
+
+    case SPECIAL_NEED_VIEW = 'view a special need';
+
+    case SPECIAL_NEED_CREATE = 'create a special need';
+
+    case SPECIAL_NEED_UPDATE = 'update a special need';
+
+    case SPECIAL_NEED_DELETE = 'delete a special need';
 }

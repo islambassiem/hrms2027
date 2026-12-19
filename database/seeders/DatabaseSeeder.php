@@ -21,6 +21,7 @@ class DatabaseSeeder extends Seeder
             CountrySeeder::class,
             MaritalStatusSeeder::class,
             ReligionSeeder::class,
+            SpecialNeedSeeder::class,
         ]);
     }
 }
