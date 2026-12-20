@@ -29,6 +29,7 @@ class DatabaseSeeder extends Seeder
             IncludedSpecializationSeeder::class,
             ScientificDegreeSeeder::class,
             QualificationGradeSeeder::class,
+            GpaTypeSeeder::class,
         ]);
     }
 }

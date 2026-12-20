@@ -123,4 +123,14 @@ enum PermissionsEnum: string
 
     case QUALIFICATION_GRADE_DELETE = 'delete a qualification grade';
 
+    case GPA_TYPE_VIEW_ALL = 'view all gpa types';
+
+    case GPA_TYPE_VIEW = 'view a gpa type';
+
+    case GPA_TYPE_CREATE = 'create a gpa type';
+
+    case GPA_TYPE_UPDATE = 'update a gpa type';
+
+    case GPA_TYPE_DELETE = 'delete a gpa type';
+
 }
