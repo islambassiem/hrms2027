@@ -28,6 +28,7 @@ class DatabaseSeeder extends Seeder
             EducationalSublevelSeeder::class,
             IncludedSpecializationSeeder::class,
             ScientificDegreeSeeder::class,
+            QualificationGradeSeeder::class,
         ]);
     }
 }

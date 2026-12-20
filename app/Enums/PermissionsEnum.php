@@ -113,4 +113,14 @@ enum PermissionsEnum: string
 
     case SCIENTIFICDEGREE_DELETE = 'delete a Scientific degree';
 
+    case QUALIFICATION_GRADE_VIEW_ALL = 'view all qualification grades';
+
+    case QUALIFICATION_GRADE_VIEW = 'view a qualification grade';
+
+    case QUALIFICATION_GRADE_CREATE = 'create a qualification grade';
+
+    case QUALIFICATION_GRADE_UPDATE = 'update a qualification grade';
+
+    case QUALIFICATION_GRADE_DELETE = 'delete a qualification grade';
+
 }
