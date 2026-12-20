@@ -83,4 +83,14 @@ enum PermissionsEnum: string
 
     case ORGANIZATIONAL_UNIT_DELETE = 'delete an organizational_units';
 
+    case EDUCATIONAL_SUBLEVEL_VIEW_ALL = 'view all educational sublevels';
+
+    case EDUCATIONAL_SUBLEVEL_VIEW = 'view an educational sublevel';
+
+    case EDUCATIONAL_SUBLEVEL_CREATE = 'create an educational sublevel';
+
+    case EDUCATIONAL_SUBLEVEL_UPDATE = 'update an educational sublevel';
+
+    case EDUCATIONAL_SUBLEVEL_DELETE = 'delete an educational sublevel';
+
 }
