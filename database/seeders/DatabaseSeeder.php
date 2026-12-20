@@ -27,6 +27,7 @@ class DatabaseSeeder extends Seeder
             OrganizationalUnitSeeder::class,
             EducationalSublevelSeeder::class,
             IncludedSpecializationSeeder::class,
+            ScientificDegreeSeeder::class,
         ]);
     }
 }

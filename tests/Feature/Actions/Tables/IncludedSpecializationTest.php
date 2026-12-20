@@ -1,7 +1,5 @@
 <?php
 
-use Illuminate\Support\Facades\Schema;
-use Illuminate\Support\Facades\DB;
 use App\Actions\Tables\IncludedSpecialization\CreateIncludedSpecializationAction;
 use App\Actions\Tables\IncludedSpecialization\DeleteIncludedSpecializationAction;
 use App\Actions\Tables\IncludedSpecialization\UpdateIncludedSpecializationAction;
@@ -9,6 +7,8 @@ use App\Data\IncludedSpecializationData;
 use App\Exceptions\ModelInUseException;
 use App\Models\IncludedSpecialization;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\ValidationException;
 
 use function Pest\Laravel\assertDatabaseCount;

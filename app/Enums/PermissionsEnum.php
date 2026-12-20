@@ -103,4 +103,14 @@ enum PermissionsEnum: string
 
     case INCLUDEDSPECIALIZATION_DELETE = 'delete an included specialization';
 
+    case SCIENTIFICDEGREE_VIEW_ALL = 'view all Scientific Degreea';
+
+    case SCIENTIFICDEGREE_VIEW = 'view a Scientific degree';
+
+    case SCIENTIFICDEGREE_CREATE = 'create a Scientific degree';
+
+    case SCIENTIFICDEGREE_UPDATE = 'update a Scientific degree';
+
+    case SCIENTIFICDEGREE_DELETE = 'delete a Scientific degree';
+
 }
