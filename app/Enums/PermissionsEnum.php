@@ -133,4 +133,14 @@ enum PermissionsEnum: string
 
     case GPA_TYPE_DELETE = 'delete a gpa type';
 
+    case STUDY_TYPES_VIEW_ALL = 'view all study types';
+
+    case STUDY_TYPES_VIEW = 'view a study type';
+
+    case STUDY_TYPES_CREATE = 'create a study type';
+
+    case STUDY_TYPES_UPDATE = 'update a study type';
+
+    case STUDY_TYPES_DELETE = 'delete a study type';
+
 }

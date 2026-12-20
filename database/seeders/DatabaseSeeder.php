@@ -30,6 +30,7 @@ class DatabaseSeeder extends Seeder
             ScientificDegreeSeeder::class,
             QualificationGradeSeeder::class,
             GpaTypeSeeder::class,
+            StudyTypeSeeder::class,
         ]);
     }
 }
