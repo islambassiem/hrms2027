@@ -31,6 +31,7 @@ class DatabaseSeeder extends Seeder
             QualificationGradeSeeder::class,
             GpaTypeSeeder::class,
             StudyTypeSeeder::class,
+            SpecialityCategorySeeder::class,
         ]);
     }
 }

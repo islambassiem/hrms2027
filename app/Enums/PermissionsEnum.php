@@ -143,4 +143,14 @@ enum PermissionsEnum: string
 
     case STUDY_TYPES_DELETE = 'delete a study type';
 
+    case SPECIALITY_CATEGORY_VIEW_ALL = 'view all speciality categories';
+
+    case SPECIALITY_CATEGORY_VIEW = 'view a speciality category';
+
+    case SPECIALITY_CATEGORY_CREATE = 'create a speciality category';
+
+    case SPECIALITY_CATEGORY_UPDATE = 'update a speciality category';
+
+    case SPECIALITY_CATEGORY_DELETE = 'delete a speciality category';
+
 }
