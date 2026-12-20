@@ -93,4 +93,14 @@ enum PermissionsEnum: string
 
     case EDUCATIONAL_SUBLEVEL_DELETE = 'delete an educational sublevel';
 
+    case INCLUDEDSPECIALIZATION_VIEW_ALL = 'view all included specializations';
+
+    case INCLUDEDSPECIALIZATION_VIEW = 'view an included specialization';
+
+    case INCLUDEDSPECIALIZATION_CREATE = 'create an included specialization';
+
+    case INCLUDEDSPECIALIZATION_UPDATE = 'update an included specialization';
+
+    case INCLUDEDSPECIALIZATION_DELETE = 'delete an included specialization';
+
 }
