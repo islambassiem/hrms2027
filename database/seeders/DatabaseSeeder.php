@@ -25,6 +25,7 @@ class DatabaseSeeder extends Seeder
             CategorySeeder::class,
             OrganizationSeeder::class,
             OrganizationalUnitSeeder::class,
+            EmployeeSeeder::class,
         ]);
     }
 }

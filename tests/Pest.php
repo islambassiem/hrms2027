@@ -44,7 +44,38 @@ expect()->extend('toBeOne', function () {
 |
 */
 
-function something(): void
-{
-    // ..
+function invalidString(
+    string $fieldName,
+    int $min = 2,
+    int $max = 100,
+    bool $required = true
+): array {
+    $cases = [
+        "too short {$fieldName}" => [[$fieldName => str_repeat('a', $min - 1)]],
+        "too long {$fieldName}" => [[$fieldName => str_repeat('a', $max + 1)]],
+    ];
+
+    if ($required) {
+        $cases["empty {$fieldName}"] = [[$fieldName => null]];
+    }
+
+    return $cases;
+}
+
+function invalidForeignId(
+    string $fieldName,
+    mixed $notInteger = 'a',
+    int $notExisting = PHP_INT_MAX,
+    bool $required = true
+): array {
+    $cases = [
+        "{$fieldName} is not integer" => [[$fieldName => $notInteger]],
+        "{$fieldName} does not exist" => [[$fieldName => $notExisting]],
+    ];
+
+    if ($required) {
+        $cases["empty {$fieldName}"] = [[$fieldName => null]];
+    }
+
+    return $cases;
 }

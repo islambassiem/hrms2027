@@ -65,7 +65,7 @@ it('fails to update a organizational unit model when required fields are missing
 
 })->with('missing required organizational unit fields');
 
-it('deletes a gender model', function (): void {
+it('deletes a organizational unit model', function (): void {
     $unit = OrganizationalUnit::factory()->create();
 
     resolve(DeleteOrganizationalUnitAction::class, [
@@ -77,7 +77,7 @@ it('deletes a gender model', function (): void {
     ]);
 });
 
-it('fails to delete a gender model when it is referenced', function (): void {
+it('fails to delete a organizational unit model when it is referenced', function (): void {
     Schema::create('temporary_organizational_unit_references', function (Blueprint $table): void {
         $table->id();
         $table->foreignId('organizational_unit_id')->constrained('organizational_units');
@@ -99,12 +99,8 @@ it('fails to delete a gender model when it is referenced', function (): void {
 });
 
 dataset('missing required organizational unit fields', [
-    'missing English name' => [['name_en' => null]],
-    'very short English name' => [['name_en' => str_repeat('a', 1)]],
-    'very long English name' => [['name_en' => str_repeat('a', 151)]],
-    'missing Arabic name' => [['name_ar' => null]],
-    'very short Arabic name' => [['name_ar' => str_repeat('a', 1)]],
-    'very long Arabic name' => [['name_ar' => str_repeat('a', 151)]],
-    'parent_id does not exist' => [['parent_id' => 999]],
-    'head_id is not integer' => [['head_id' => 'a']], // TODO add the test for head_id to exist in employees table
+    ...invalidString('name_en', 2, 150),
+    ...invalidString('name_ar', 2, 150),
+    ...invalidForeignId('parent_id', required: false),
+    ...invalidForeignId('head_id', required: false),
 ]);

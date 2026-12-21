@@ -38,7 +38,7 @@ trait OrganizationalUnitValidationRules
             'name_ar' => ['required', 'string', 'min:2', 'max:150'],
             'type' => ['required', Rule::enum(OrganizationalUnitTypeEnum::class)],
             'parent_id' => ['nullable', Rule::exists('organizational_units', 'id')],
-            'head_id' => ['nullable', 'integer'],  // TODO make head_id required and exists in employees table after creating the employees table
+            'head_id' => ['nullable', 'integer', 'exists:employees,id'],
             'code' => ['nullable', 'string', 'min:1', 'max:10'],
             'sort_order' => ['nullable', 'numeric', 'digits_between:1,3'],
         ];

@@ -99,10 +99,6 @@ it('fails to delete a country model when it is referenced', function (): void {
 });
 
 dataset('missing required country fields', [
-    'missing English name' => [['name_en' => null]],
-    'very short English name' => [['name_en' => str_repeat('a', 1)]],
-    'very long English name' => [['name_en' => str_repeat('a', 256)]],
-    'missing Arabic name' => [['name_ar' => null]],
-    'very short Arabic name' => [['name_ar' => str_repeat('a', 1)]],
-    'very long Arabic name' => [['name_ar' => str_repeat('a', 256)]],
+    ...invalidString('name_en', 2, 255),
+    ...invalidString('name_ar', 2, 255),
 ]);

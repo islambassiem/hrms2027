@@ -83,4 +83,12 @@ enum PermissionsEnum: string
 
     case ORGANIZATIONAL_UNIT_DELETE = 'delete an organizational_units';
 
+    case EMPLOYEE_VIEW_ANY = 'view any employee';
+
+    case EMPLOYEE_VIEW = 'view an employee';
+
+    case EMPLOYEE_CREATE = 'create an employee';
+
+    case EMPLOYEE_UPDATE = 'update an employee';
+
 }
