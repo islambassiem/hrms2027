@@ -27,6 +27,13 @@ class DatabaseSeeder extends Seeder
             OrganizationalUnitSeeder::class,
             DesignationSeeder::class,
             EmployeeSeeder::class,
+            EducationalSublevelSeeder::class,
+            IncludedSpecializationSeeder::class,
+            ScientificDegreeSeeder::class,
+            QualificationGradeSeeder::class,
+            GpaTypeSeeder::class,
+            StudyTypeSeeder::class,
+            SpecialityCategorySeeder::class,
         ]);
     }
 }

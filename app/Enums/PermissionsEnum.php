@@ -55,6 +55,7 @@ enum PermissionsEnum: string
     case SPECIAL_NEED_DELETE = 'delete a special need';
 
     case CATEGORY_VIEW_ALL = 'view all categories';
+    
     case CATEGORY_VIEW = 'view a category';
 
     case CATEGORY_CREATE = 'create a category';
@@ -100,5 +101,85 @@ enum PermissionsEnum: string
     case DESIGNATION_UPDATE = 'update an designation';
 
     case DESIGNATION_DELETE = 'delete an designation';
+
+    case EDUCATIONAL_SUBLEVEL_VIEW_ALL = 'view all educational sublevels';
+
+    case EDUCATIONAL_SUBLEVEL_VIEW = 'view an educational sublevel';
+
+    case EDUCATIONAL_SUBLEVEL_CREATE = 'create an educational sublevel';
+
+    case EDUCATIONAL_SUBLEVEL_UPDATE = 'update an educational sublevel';
+
+    case EDUCATIONAL_SUBLEVEL_DELETE = 'delete an educational sublevel';
+
+    case INCLUDEDSPECIALIZATION_VIEW_ALL = 'view all included specializations';
+
+    case INCLUDEDSPECIALIZATION_VIEW = 'view an included specialization';
+
+    case INCLUDEDSPECIALIZATION_CREATE = 'create an included specialization';
+
+    case INCLUDEDSPECIALIZATION_UPDATE = 'update an included specialization';
+
+    case INCLUDEDSPECIALIZATION_DELETE = 'delete an included specialization';
+
+    case SCIENTIFICDEGREE_VIEW_ALL = 'view all Scientific Degreea';
+
+    case SCIENTIFICDEGREE_VIEW = 'view a Scientific degree';
+
+    case SCIENTIFICDEGREE_CREATE = 'create a Scientific degree';
+
+    case SCIENTIFICDEGREE_UPDATE = 'update a Scientific degree';
+
+    case SCIENTIFICDEGREE_DELETE = 'delete a Scientific degree';
+
+    case QUALIFICATION_GRADE_VIEW_ALL = 'view all qualification grades';
+
+    case QUALIFICATION_GRADE_VIEW = 'view a qualification grade';
+
+    case QUALIFICATION_GRADE_CREATE = 'create a qualification grade';
+
+    case QUALIFICATION_GRADE_UPDATE = 'update a qualification grade';
+
+    case QUALIFICATION_GRADE_DELETE = 'delete a qualification grade';
+
+    case GPA_TYPE_VIEW_ALL = 'view all gpa types';
+
+    case GPA_TYPE_VIEW = 'view a gpa type';
+
+    case GPA_TYPE_CREATE = 'create a gpa type';
+
+    case GPA_TYPE_UPDATE = 'update a gpa type';
+
+    case GPA_TYPE_DELETE = 'delete a gpa type';
+
+    case STUDY_TYPES_VIEW_ALL = 'view all study types';
+
+    case STUDY_TYPES_VIEW = 'view a study type';
+
+    case STUDY_TYPES_CREATE = 'create a study type';
+
+    case STUDY_TYPES_UPDATE = 'update a study type';
+
+    case STUDY_TYPES_DELETE = 'delete a study type';
+
+    case SPECIALITY_CATEGORY_VIEW_ALL = 'view all speciality categories';
+
+    case SPECIALITY_CATEGORY_VIEW = 'view a speciality category';
+
+    case SPECIALITY_CATEGORY_CREATE = 'create a speciality category';
+
+    case SPECIALITY_CATEGORY_UPDATE = 'update a speciality category';
+
+    case SPECIALITY_CATEGORY_DELETE = 'delete a speciality category';
+
+    case SPECIALITY_VIEW_ALL = 'view all specialities';
+
+    case SPECIALITY_VIEW = 'view a speciality';
+
+    case SPECIALITY_CREATE = 'create a speciality';
+
+    case SPECIALITY_UPDATE = 'update a speciality';
+
+    case SPECIALITY_DELETE = 'delete a speciality';
 
 }
