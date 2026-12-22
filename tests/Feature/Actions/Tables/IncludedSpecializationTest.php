@@ -95,6 +95,6 @@ it('fails to delete a gender model when it is referenced', function (): void {
 });
 
 dataset('invalid included specialization data', [
-    ...invalidString('name_en'),
-    ...invalidString('name_ar'),
+    ...invalidEnglishString(),
+    ...invalidArabicString(),
 ]);

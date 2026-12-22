@@ -99,6 +99,6 @@ it('fails to delete a religion model when it is referenced', function (): void {
 });
 
 dataset('missing required religion fields', [
-    ...invalidString('name_en'),
-    ...invalidString('name_ar'),
+    ...invalidEnglishString(),
+    ...invalidArabicString(),
 ]);

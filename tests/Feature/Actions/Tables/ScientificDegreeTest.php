@@ -98,6 +98,6 @@ it('fails to delete a gender model when it is referenced', function (): void {
 });
 
 dataset('missing required scientific degree fields', [
-    ...invalidString('name_en'),
-    ...invalidString('name_ar'),
+    ...invalidEnglishString(),
+    ...invalidArabicString(),
 ]);

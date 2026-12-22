@@ -99,7 +99,7 @@ it('fails to delete a speciality category model when it is referenced', function
 });
 
 dataset('missing required speciality fields', [
-    ...invalidString('name_en', 2, 255),
-    ...invalidString('name_ar', 2, 255),
+    ...invalidEnglishString(max: 255),
+    ...invalidArabicString(max: 255),
     ...invalidForeignId('category_id', required: true),
 ]);

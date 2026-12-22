@@ -99,8 +99,8 @@ it('fails to delete a gender model when it is referenced', function (): void {
 });
 
 dataset('missing required organization fields', [
-    ...invalidString('name_en'),
-    ...invalidString('name_ar'),
+    ...invalidEnglishString(),
+    ...invalidArabicString(),
     'missing ID number' => [['id_number' => null]],
     'ID number less than 10 digits' => [['id_number' => '123456789']],
     'ID number more than 10 digits' => [['id_number' => '123456789123']],

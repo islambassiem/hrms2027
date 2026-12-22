@@ -99,6 +99,6 @@ it('fails to delete a gender model when it is referenced', function (): void {
 });
 
 dataset('missing required gender fields', [
-    ...invalidString('name_en'),
-    ...invalidString('name_ar'),
+    ...invalidEnglishString(),
+    ...invalidArabicString(),
 ]);

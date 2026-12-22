@@ -99,8 +99,8 @@ it('fails to delete a organizational unit model when it is referenced', function
 });
 
 dataset('missing required organizational unit fields', [
-    ...invalidString('name_en', 2, 150),
-    ...invalidString('name_ar', 2, 150),
+    ...invalidEnglishString(max: 150),
+    ...invalidArabicString(max: 150),
     ...invalidForeignId('parent_id', required: false),
     ...invalidForeignId('head_id', required: false),
 ]);
