@@ -91,7 +91,7 @@ class Employee extends Model
     public function organizations(): BelongsToMany
     {
         return $this->belongsToMany(Organization::class)
-            ->withPivot(['id', 'start_date', 'end_date'])
+            ->withPivot(['id', 'start_date', 'end_date', 'created_by', 'updated_by'])
             ->withTimestamps();
     }
 
@@ -101,6 +101,25 @@ class Employee extends Model
     public function activeOrganization(): BelongsToMany
     {
         return $this->organizations()
+            ->wherePivotNull('end_date');
+    }
+
+    /**
+     * @return BelongsToMany<Designation, $this>
+     */
+    public function designations(): BelongsToMany
+    {
+        return $this->belongsToMany(Designation::class)
+            ->withPivot(['id', 'start_date', 'end_date', 'created_by', 'updated_by'])
+            ->withTimestamps();
+    }
+
+    /**
+     * @return BelongsToMany<Designation, $this>
+     */
+    public function designation(): BelongsToMany
+    {
+        return $this->designations()
             ->wherePivotNull('end_date');
     }
 }

@@ -91,4 +91,14 @@ enum PermissionsEnum: string
 
     case EMPLOYEE_UPDATE = 'update an employee';
 
+    case DESIGNATION_VIEW_ALL = 'view all designations';
+
+    case DESIGNATION_VIEW = 'view an designation';
+
+    case DESIGNATION_CREATE = 'create an designation';
+
+    case DESIGNATION_UPDATE = 'update an designation';
+
+    case DESIGNATION_DELETE = 'delete an designation';
+
 }
