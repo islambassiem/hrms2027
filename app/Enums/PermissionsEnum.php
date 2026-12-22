@@ -153,4 +153,14 @@ enum PermissionsEnum: string
 
     case SPECIALITY_CATEGORY_DELETE = 'delete a speciality category';
 
+    case SPECIALITY_VIEW_ALL = 'view all specialities';
+
+    case SPECIALITY_VIEW = 'view a speciality';
+
+    case SPECIALITY_CREATE = 'create a speciality';
+
+    case SPECIALITY_UPDATE = 'update a speciality';
+
+    case SPECIALITY_DELETE = 'delete a speciality';
+
 }
