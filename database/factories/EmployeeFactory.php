@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Concerns\GeneratesArabicText;
 use App\Enums\OrganizationalUnitTypeEnum;
 use App\Models\Category;
 use App\Models\Country;
@@ -21,6 +22,8 @@ use Illuminate\Http\UploadedFile;
  */
 class EmployeeFactory extends Factory
 {
+    use GeneratesArabicText;
+
     /**
      * Define the model's default state.
      *
@@ -34,8 +37,8 @@ class EmployeeFactory extends Factory
             'employee_code' => fake()->unique()->regexify('50[01][0-9]{3}'),
 
             'first_name_ar' => fake('ar_SA')->firstName(),
-            'middle_name_ar' => fake()->optional()->firstName(),
-            'third_name_ar' => fake()->optional()->firstName(),
+            'middle_name_ar' => $this->arabicWord(),
+            'third_name_ar' => $this->arabicWord(),
             'last_name_ar' => fake('ar_SA')->lastName(),
 
             'first_name_en' => fake()->firstName(),

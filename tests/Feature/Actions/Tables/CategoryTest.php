@@ -30,10 +30,10 @@ it('creates a category model', function (): void {
 });
 
 it('fails to create a category model when required fields are missing', function (array $overrides): void {
-    $gender = Category::factory()->make($overrides);
+    $category = Category::factory()->make($overrides);
 
     expect(fn () => resolve(CreateCategoryAction::class, [
-        'data' => CategoryData::from($gender),
+        'data' => CategoryData::from($category),
     ])->handle())->toThrow(ValidationException::class);
 
 })->with('missing required category fields');
@@ -99,6 +99,6 @@ it('fails to delete a category model when it is referenced', function (): void {
 });
 
 dataset('missing required category fields', [
-    ...invalidString('name_en'),
-    ...invalidString('name_ar'),
+    ...invalidEnglishString(),
+    ...invalidArabicString(),
 ]);

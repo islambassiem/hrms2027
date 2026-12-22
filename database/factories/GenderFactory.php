@@ -19,7 +19,7 @@ class GenderFactory extends Factory
     {
         return [
             'name_en' => fake()->word(),
-            'name_ar' => fake()->word(),
+            'name_ar' => fake()->randomElement(['ذكر', 'أنثى']),
         ];
     }
 }

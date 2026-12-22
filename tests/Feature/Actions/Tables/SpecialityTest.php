@@ -99,12 +99,7 @@ it('fails to delete a speciality category model when it is referenced', function
 });
 
 dataset('missing required speciality fields', [
-    'missing English name' => [['name_en' => null]],
-    'very short English name' => [['name_en' => str_repeat('a', 1)]],
-    'very long English name' => [['name_en' => str_repeat('a', 256)]],
-    'missing Arabic name' => [['name_ar' => null]],
-    'very short Arabic name' => [['name_ar' => str_repeat('a', 1)]],
-    'very long Arabic name' => [['name_ar' => str_repeat('a', 256)]],
-    'category_id is nulll' => [['category_id' => null]],
-    'category_id does not exist' => [['category_id' => PHP_INT_MAX]],
+    ...invalidString('name_en', 2, 255),
+    ...invalidString('name_ar', 2, 255),
+    ...invalidForeignId('category_id', required: true),
 ]);

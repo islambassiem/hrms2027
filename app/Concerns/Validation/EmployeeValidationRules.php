@@ -4,6 +4,8 @@ namespace App\Concerns\Validation;
 
 use App\Enums\OrganizationalUnitTypeEnum;
 use App\Models\Employee;
+use App\Rules\ArabicLettersOnly;
+use App\Rules\EnglishLettersOnly;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Validation\Rule;
 
@@ -42,15 +44,15 @@ trait EmployeeValidationRules
         return [
             'head_id' => ['nullable', 'integer', 'exists:employees,id'],
 
-            'first_name_en' => ['required', 'string', 'min:2', 'max:30'],
-            'middle_name_en' => ['nullable', 'string', 'min:2', 'max:30'],
-            'third_name_en' => ['nullable', 'string', 'min:2', 'max:30'],
-            'last_name_en' => ['required', 'string', 'min:2', 'max:30'],
+            'first_name_en' => ['required', 'string', 'min:2', 'max:30', new EnglishLettersOnly],
+            'middle_name_en' => ['nullable', 'string', 'min:2', 'max:30', new EnglishLettersOnly],
+            'third_name_en' => ['nullable', 'string', 'min:2', 'max:30', new EnglishLettersOnly],
+            'last_name_en' => ['required', 'string', 'min:2', 'max:30', new EnglishLettersOnly],
 
-            'first_name_ar' => ['required', 'string', 'min:2', 'max:30'],
-            'middle_name_ar' => ['nullable', 'string', 'min:2', 'max:30'],
-            'third_name_ar' => ['nullable', 'string', 'min:2', 'max:30'],
-            'last_name_ar' => ['required', 'string', 'min:2', 'max:30'],
+            'first_name_ar' => ['required', 'string', 'min:2', 'max:30', new ArabicLettersOnly],
+            'middle_name_ar' => ['nullable', 'string', 'min:2', 'max:30', new ArabicLettersOnly],
+            'third_name_ar' => ['nullable', 'string', 'min:2', 'max:30', new ArabicLettersOnly],
+            'last_name_ar' => ['required', 'string', 'min:2', 'max:30', new ArabicLettersOnly],
 
             'gender_id' => ['required', 'integer', 'exists:genders,id'],
             'marital_status_id' => ['nullable', 'integer', 'exists:marital_statuses,id'],

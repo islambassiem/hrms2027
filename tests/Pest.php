@@ -62,6 +62,67 @@ function invalidString(
     return $cases;
 }
 
+function invalidArabicString(
+    string $fieldName = 'name_ar',
+    int $min = 2,
+    int $max = 100,
+    bool $required = true
+): array {
+    $cases = [
+        "too short {$fieldName}" => [
+            [$fieldName => str_repeat('ع', $min - 1)],
+        ],
+        "too long {$fieldName}" => [
+            [$fieldName => str_repeat('ع', $max + 1)],
+        ],
+        "English characters in {$fieldName}" => [
+            [$fieldName => 'English'],
+        ],
+        "numbers in {$fieldName}" => [
+            [$fieldName => 'عربي123'],
+        ],
+        "special characters in {$fieldName}" => [
+            [$fieldName => 'عربي@'],
+        ],
+    ];
+
+    if ($required) {
+        $cases["empty {$fieldName}"] = [[$fieldName => null]];
+    }
+
+    return $cases;
+}
+function invalidEnglishString(
+    string $fieldName = 'name_en',
+    int $min = 2,
+    int $max = 100,
+    bool $required = true
+): array {
+    $cases = [
+        "too short {$fieldName}" => [
+            [$fieldName => str_repeat('a', $min - 1)],
+        ],
+        "too long {$fieldName}" => [
+            [$fieldName => str_repeat('a', $max + 1)],
+        ],
+        "English characters in {$fieldName}" => [
+            [$fieldName => 'عربي'],
+        ],
+        "numbers in {$fieldName}" => [
+            [$fieldName => 'English123'],
+        ],
+        "special characters in {$fieldName}" => [
+            [$fieldName => 'English@'],
+        ],
+    ];
+
+    if ($required) {
+        $cases["empty {$fieldName}"] = [[$fieldName => null]];
+    }
+
+    return $cases;
+}
+
 function invalidForeignId(
     string $fieldName,
     mixed $notInteger = 'a',

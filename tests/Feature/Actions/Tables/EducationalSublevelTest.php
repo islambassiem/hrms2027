@@ -98,10 +98,6 @@ it('fails to delete an educational sublevel model when it is referenced', functi
 });
 
 dataset('missing required educational sublevels fields', [
-    'missing English name' => [['name_en' => null]],
-    'very short English name' => [['name_en' => str_repeat('a', 1)]],
-    'very long English name' => [['name_en' => str_repeat('a', 101)]],
-    'missing Arabic name' => [['name_ar' => null]],
-    'very short Arabic name' => [['name_ar' => str_repeat('a', 1)]],
-    'very long Arabic name' => [['name_ar' => str_repeat('a', 101)]],
+    ...invalidEnglishString(),
+    ...invalidArabicString(),
 ]);

@@ -73,14 +73,14 @@ it('fails to update employee with invalid inputs', function (array $overrides): 
 })->with('invalid employee data');
 
 dataset('invalid employee data', [
-    ...invalidString('first_name_en', 2, 30),
-    ...invalidString('middle_name_en', 2, 30, false),
-    ...invalidString('third_name_en', 2, 30, false),
-    ...invalidString('last_name_en', 2, 30),
-    ...invalidString('first_name_ar', 2, 30),
-    ...invalidString('middle_name_ar', 2, 30, false),
-    ...invalidString('third_name_ar', 2, 30, false),
-    ...invalidString('last_name_ar', 2, 30),
+    ...invalidEnglishString('first_name_en', 2, 30),
+    ...invalidEnglishString('middle_name_en', 2, 30, false),
+    ...invalidEnglishString('third_name_en', 2, 30, false),
+    ...invalidEnglishString('last_name_en', 2, 30),
+    ...invalidArabicString('first_name_ar', 2, 30),
+    ...invalidArabicString('middle_name_ar', 2, 30, false),
+    ...invalidArabicString('third_name_ar', 2, 30, false),
+    ...invalidArabicString('last_name_ar', 2, 30),
     'invalid prefix' => [
         ['employee_code' => '502123'],
     ],

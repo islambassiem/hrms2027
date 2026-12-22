@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Concerns\GeneratesArabicText;
 use App\Models\Organization;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -10,6 +11,8 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class OrganizationFactory extends Factory
 {
+    use GeneratesArabicText;
+
     /**
      * Define the model's default state.
      *
@@ -19,7 +22,7 @@ class OrganizationFactory extends Factory
     {
         return [
             'name_en' => fake()->word(),
-            'name_ar' => fake()->word(),
+            'name_ar' => $this->arabicWord(),
             'id_number' => fake()->numerify('##########'),
             'cr_number' => fake()->numerify('##########'),
         ];

@@ -99,6 +99,6 @@ it('fails to delete a country model when it is referenced', function (): void {
 });
 
 dataset('missing required country fields', [
-    ...invalidString('name_en', 2, 255),
-    ...invalidString('name_ar', 2, 255),
+    ...invalidEnglishString(max: 255),
+    ...invalidArabicString(max: 255),
 ]);

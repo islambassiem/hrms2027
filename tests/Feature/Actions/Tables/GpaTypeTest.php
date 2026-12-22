@@ -99,10 +99,6 @@ it('fails to delete a gender model when it is referenced', function (): void {
 });
 
 dataset('missing required gpa type fields', [
-    'missing English name' => [['name_en' => null]],
-    'very short English name' => [['name_en' => str_repeat('a', 1)]],
-    'very long English name' => [['name_en' => str_repeat('a', 101)]],
-    'missing Arabic name' => [['name_ar' => null]],
-    'very short Arabic name' => [['name_ar' => str_repeat('a', 1)]],
-    'very long Arabic name' => [['name_ar' => str_repeat('a', 101)]],
+    ...invalidString('name_en'),
+    ...invalidString('name_ar'),
 ]);

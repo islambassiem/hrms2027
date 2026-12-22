@@ -50,7 +50,7 @@ it('assigns employee to an organization and closes the current assignment', func
         ->first()?->pivot;
 
     $newAssignment = $employee->designation()->first()?->pivot;
-    // dd($employee);
+
     expect($newAssignment->employee_id)->toBe($employee->id)
         ->and($oldAssignment->end_date)->toBe($start_date->subDay()->toDateString())
         ->and($newAssignment->designation_id)->toBe($newDesignation->id)

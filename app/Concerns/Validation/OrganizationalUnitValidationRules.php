@@ -3,6 +3,8 @@
 namespace App\Concerns\Validation;
 
 use App\Enums\OrganizationalUnitTypeEnum;
+use App\Rules\ArabicLettersOnly;
+use App\Rules\EnglishLettersOnly;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Validation\Rule;
 
@@ -34,8 +36,8 @@ trait OrganizationalUnitValidationRules
     private function baseRules()
     {
         return [
-            'name_en' => ['required', 'string', 'min:2', 'max:150'],
-            'name_ar' => ['required', 'string', 'min:2', 'max:150'],
+            'name_en' => ['required', 'string', 'min:2', 'max:150', new EnglishLettersOnly],
+            'name_ar' => ['required', 'string', 'min:2', 'max:150', new ArabicLettersOnly],
             'type' => ['required', Rule::enum(OrganizationalUnitTypeEnum::class)],
             'parent_id' => ['nullable', Rule::exists('organizational_units', 'id')],
             'head_id' => ['nullable', 'integer', 'exists:employees,id'],

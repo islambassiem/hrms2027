@@ -1,7 +1,15 @@
 <?php
 
+use App\Concerns\GeneratesArabicText;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    class Test
+    {
+        use GeneratesArabicText;
+    }
+
+    $test = new Test;
+
+    return $test->arabicWord();
 });
