@@ -2,7 +2,10 @@
 
 namespace Database\Seeders;
 
+use App\Actions\AssignEmployeeToOrganizationAction;
 use App\Models\Employee;
+use App\Models\Organization;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Seeder;
 
 class EmployeeSeeder extends Seeder
@@ -12,6 +15,16 @@ class EmployeeSeeder extends Seeder
      */
     public function run(): void
     {
-        Employee::factory()->count(300)->create();
+        $employees = Employee::factory()->count(300)->create();
+
+        $organizations = Organization::query()->pluck('id');
+
+        foreach ($employees as $employee) {
+            resolve(AssignEmployeeToOrganizationAction::class, [
+                'employee' => $employee,
+                'organization' => Organization::query()->find($organizations->random()),
+                'start_date' => CarbonImmutable::today(),
+            ])->handle();
+        }
     }
 }

@@ -9,6 +9,7 @@ use Database\Factories\EmployeeFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Employee extends Model
 {
@@ -82,5 +83,24 @@ class Employee extends Model
     {
         return $this->belongsTo(OrganizationalUnit::class)
             ->where('type', OrganizationalUnitTypeEnum::DEPARTMENT->value);
+    }
+
+    /**
+     * @return BelongsToMany<Organization, $this>
+     */
+    public function organizations(): BelongsToMany
+    {
+        return $this->belongsToMany(Organization::class)
+            ->withPivot(['id', 'start_date', 'end_date'])
+            ->withTimestamps();
+    }
+
+    /**
+     * @return BelongsToMany<Organization, $this>
+     */
+    public function activeOrganization(): BelongsToMany
+    {
+        return $this->organizations()
+            ->wherePivotNull('end_date');
     }
 }
