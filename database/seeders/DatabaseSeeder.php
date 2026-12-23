@@ -34,6 +34,7 @@ class DatabaseSeeder extends Seeder
             GpaTypeSeeder::class,
             StudyTypeSeeder::class,
             SpecialityCategorySeeder::class,
+            DependentSeeder::class,
         ]);
     }
 }

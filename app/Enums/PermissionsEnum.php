@@ -182,4 +182,14 @@ enum PermissionsEnum: string
 
     case SPECIALITY_DELETE = 'delete a speciality';
 
+    case DEPENDENT_VIEW_ALL = 'view all dependents';
+
+    case DEPENDENT_VIEW = 'view a dependent';
+
+    case DEPENDENT_CREATE = 'create a dependent';
+
+    case DEPENDENT_UPDATE = 'update a dependent';
+
+    case DEPENDENT_DELETE = 'delete a dependent';
+
 }
