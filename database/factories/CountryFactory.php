@@ -19,7 +19,7 @@ class CountryFactory extends Factory
     {
         return [
             'name_en' => fake()->country(),
-            'name_ar' => fake('ar_SA')->country(),
+            'name_ar' => preg_replace('/[^\p{L}\p{N}\s]/u', '', fake('ar_SA')->country()),
         ];
     }
 }

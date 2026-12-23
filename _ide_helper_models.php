@@ -77,6 +77,21 @@ namespace App\Models{
 
 namespace App\Models{
 /**
+ * @property \App\Enums\FamilyRelationshipEnum $relationship
+ * @property-read \App\Models\User|null $creator
+ * @property-read \App\Models\User|null $editor
+ * @property-read \App\Models\Employee|null $employee
+ * @property-read mixed|null $name
+ * @method static \Database\Factories\DependentFactory factory($count = null, $state = [])
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Dependent newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Dependent newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Dependent query()
+ */
+	class Dependent extends \Eloquent {}
+}
+
+namespace App\Models{
+/**
  * @property int $id
  * @property string $name_en
  * @property string $name_ar
@@ -445,7 +460,7 @@ namespace App\Models{
  * @property string|null $institution_name
  * @property string|null $college_name
  * @property int|null $scientific_degree_id
- * @property string|null $graduation_date
+ * @property \Carbon\CarbonImmutable|null $graduation_date
  * @property int|null $graduation_country_id
  * @property int $is_last_qualification
  * @property int|null $rating_id

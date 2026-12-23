@@ -192,4 +192,13 @@ enum PermissionsEnum: string
 
     case QUALIFICATION_DELETE = 'delete a qualification';
 
+    case DEPENDENT_VIEW_ALL = 'view all dependents';
+
+    case DEPENDENT_VIEW = 'view a dependent';
+
+    case DEPENDENT_CREATE = 'create a dependent';
+
+    case DEPENDENT_UPDATE = 'update a dependent';
+
+    case DEPENDENT_DELETE = 'delete a dependent';
 }
