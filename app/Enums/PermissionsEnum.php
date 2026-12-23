@@ -182,4 +182,14 @@ enum PermissionsEnum: string
 
     case SPECIALITY_DELETE = 'delete a speciality';
 
+    case QUALIFICATION_VIEW_ALL = 'view all qualifications';
+
+    case QUALIFICATION_VIEW = 'view a qualification';
+
+    case QUALIFICATION_CREATE = 'create a qualification';
+
+    case QUALIFICATION_UPDATE = 'update a qualification';
+
+    case QUALIFICATION_DELETE = 'delete a qualification';
+
 }
