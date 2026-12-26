@@ -39,6 +39,8 @@ class DatabaseSeeder extends Seeder
             LeaveTypeSeeder::class,
             LeaveTypeTierSeeder::class,
             SickLeaveCycleSeeder::class,
+            LeaveRequestSeeder::class,
+            LeaveTransactionSeeder::class,
         ]);
     }
 }

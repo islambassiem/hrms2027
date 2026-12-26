@@ -10,6 +10,7 @@ it('entitles number of days to an employee', function (): void {
     $employee = Employee::factory()->create();
     $payload = EmployeeAnnualLeaveEntitlement::factory()->make([
         'employee_id' => $employee->id,
+        'effective_to' => null,
     ]);
 
     $assignment = resolve(EmployeeAnualLeaveEntitlementAction::class, [
@@ -21,8 +22,9 @@ it('entitles number of days to an employee', function (): void {
         ->exists->toBeTrue()
         ->getAttributes()->toMatchArray($payload->getAttributes());
 
-    expect($employee->annualLeaveEntitlement()->first()->days_per_year)
-        ->toBe($payload->getAttribute('days_per_year'));
+    expect($employee->annualLeaveEntitlement()->first())
+        ->not->toBeNull()
+        ->days_per_year->toBe($payload->days_per_year);
 });
 
 it('fails to assign employee annual balance', function (array $overrides): void {

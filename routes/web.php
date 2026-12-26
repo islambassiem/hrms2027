@@ -1,9 +1,10 @@
 <?php
 
+use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function (): void {
-    $date = fake()->randomFloat(2, 3, 5);
+    $now = CarbonImmutable::now();
 
-    dd($date);
+    dd($now->format('Y-m-d'));
 });

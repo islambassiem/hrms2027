@@ -201,4 +201,17 @@ enum PermissionsEnum: string
     case DEPENDENT_UPDATE = 'update a dependent';
 
     case DEPENDENT_DELETE = 'delete a dependent';
+
+    case LEAVE_REQUEST_VIEW_ALL = 'view all leave requests';
+
+    case LEAVE_REQUEST_VIEW = 'view a leave request';
+
+    case LEAVE_REQUEST_CREATE = 'create a leave request';
+
+    case LEAVE_REQUEST_UPDATE = 'update a leave request';
+
+    case LEAVE_REQUEST_DELETE = 'delete a leave request';
+
+    case LEAVE_TRANSACTION_CREATE = 'create a leave transaction';
+
 }
