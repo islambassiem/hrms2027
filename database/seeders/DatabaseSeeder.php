@@ -36,6 +36,9 @@ class DatabaseSeeder extends Seeder
             SpecialityCategorySeeder::class,
             QualificationSeeder::class,
             DependentSeeder::class,
+            LeaveTypeSeeder::class,
+            LeaveTypeTierSeeder::class,
+            SickLeaveCycleSeeder::class,
         ]);
     }
 }

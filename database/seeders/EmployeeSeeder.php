@@ -4,6 +4,9 @@ namespace Database\Seeders;
 
 use App\Actions\AssignDesignationToEmployeeAction;
 use App\Actions\AssignEmployeeToOrganizationAction;
+use App\Actions\Leave\EmployeeAnualLeaveEntitlementAction;
+use App\Data\EmployeeAnualLeaveEntitlementData;
+use App\Enums\AnnualLeaveEntitlementReason;
 use App\Models\Designation;
 use App\Models\Employee;
 use App\Models\Organization;
@@ -35,6 +38,15 @@ class EmployeeSeeder extends Seeder
                 'employee' => $employee,
                 'designation' => Designation::query()->find($designations->random()),
                 'start_date' => $startDate,
+            ])->handle();
+
+            resolve(EmployeeAnualLeaveEntitlementAction::class, [
+                'data' => EmployeeAnualLeaveEntitlementData::from([
+                    'employee_id' => $employee->id,
+                    'days_per_year' => fake()->randomElement([21, 30]),
+                    'effective_from' => $startDate,
+                    'reason' => AnnualLeaveEntitlementReason::CONTRACT->value,
+                ]),
             ])->handle();
         }
     }
