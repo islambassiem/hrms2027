@@ -53,7 +53,7 @@ it('fails to create a leave request for overlapping dates', function (): void {
     ])->handle())->toThrow(ValidationException::class);
 });
 
-it('creates a leave request with no overlap', function () {
+it('creates a leave request with no overlap', function ($startDate, $endDate): void {
     $employee = Employee::factory()->create();
     $leaveType = LeaveType::factory()->create();
     LeaveRequest::factory()->create([
@@ -65,8 +65,8 @@ it('creates a leave request with no overlap', function () {
     $payload = LeaveRequest::factory()->make([
         'employee_id' => $employee->id,
         'leave_type_id' => $leaveType->id,
-        'start_date' => '2026-12-01',
-        'end_date' => '2026-12-15',
+        'start_date' => $startDate,
+        'end_date' => $endDate,
     ]);
 
     $created = resolve(CreateLeaveRequestAction::class, [
@@ -78,7 +78,38 @@ it('creates a leave request with no overlap', function () {
         ->toBeInstanceOf(LeaveRequest::class)
         ->exists->toBeTrue()
         ->getAttributes()->toMatchArray($payload->getAttributes());
-});
+})->with([
+    ['2026-10-01', '2026-10-31'],
+    ['2026-12-01', '2026-12-15'],
+    ['2026-12-05', '2026-12-10'],
+    ['2026-12-16', '2026-12-31'],
+]);
+
+it('fails to create a leave with overlap', function ($startDate, $endDate): void {
+    $employee = Employee::factory()->create();
+    $leaveType = LeaveType::factory()->create();
+    LeaveRequest::factory()->create([
+        'employee_id' => $employee->id,
+        'leave_type_id' => $leaveType->id,
+        'start_date' => CarbonImmutable::parse('2026-11-01'),
+        'end_date' => CarbonImmutable::parse('2026-11-30'),
+    ]);
+    $payload = LeaveRequest::factory()->make([
+        'employee_id' => $employee->id,
+        'leave_type_id' => $leaveType->id,
+        'start_date' => $startDate,
+        'end_date' => $endDate,
+    ]);
+
+    expect(fn () => resolve(CreateLeaveRequestAction::class, [
+        'data' => LeaveRequestData::from($payload),
+    ])->handle())->toThrow(ValidationException::class);
+})->with([
+    ['2026-11-01', '2026-11-01'],
+    ['2026-11-30', '2026-11-30'],
+    ['2026-11-15', '2026-11-16'],
+    ['2026-11-02', '2026-11-02'],
+]);
 
 it('updates a leave request model', function (): void {
     $payload = LeaveRequest::factory()->make();

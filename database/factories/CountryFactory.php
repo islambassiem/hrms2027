@@ -18,7 +18,7 @@ class CountryFactory extends Factory
     public function definition(): array
     {
         return [
-            'name_en' => fake()->country(),
+            'name_en' => preg_replace('/[^a-zA-Z\s]/', '', fake()->country()),
             'name_ar' => preg_replace('/[^\p{L}\p{N}\s]/u', '', fake('ar_SA')->country()),
         ];
     }
