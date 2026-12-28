@@ -13,6 +13,7 @@ class LeaveTransactionData extends Data
         public ?int $leave_request_id,
         public LeaveTransactionTypeEnum $entry_type,
         public float $days,
+        public int $pay_rate,
         public ?string $note
     ) {}
 }

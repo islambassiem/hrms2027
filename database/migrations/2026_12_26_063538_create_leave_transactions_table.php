@@ -18,6 +18,7 @@ return new class extends Migration
             $table->foreignId('leave_request_id')->nullable()->constrained('leave_requests')->restrictOnDelete();
             $table->string('entry_type');
             $table->decimal('days', 8, 4);
+            $table->unsignedTinyInteger('pay_rate')->default(0);
             $table->date('transacion_date');
             $table->string('dedupe_key')->nullable();
             $table->string('note')->nullable();

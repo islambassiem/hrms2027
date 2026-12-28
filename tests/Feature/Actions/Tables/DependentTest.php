@@ -5,7 +5,6 @@ use App\Actions\Tables\Dependent\DeleteDependentAction;
 use App\Actions\Tables\Dependent\UpdateDependentAction;
 use App\Data\DependentData;
 use App\Models\Dependent;
-use DomainException;
 use Illuminate\Validation\ValidationException;
 
 use function Pest\Laravel\assertDatabaseCount;

@@ -28,6 +28,7 @@ class LeaveTransactionFactory extends Factory
             'leave_request_id' => LeaveRequest::factory(),
             'entry_type' => fake()->randomElement(LeaveTransactionTypeEnum::cases()),
             'days' => fake()->boolean() ? fake()->numberBetween(1, 30) : -fake()->numberBetween(1, 30),
+            'pay_rate' => fake()->randomElement([0, 50, 75, 100]),
             'transacion_date' => CarbonImmutable::parse(fake()->date()),
             'dedupe_key' => fake()->bothify('??-###-**'),
             'note' => fake()->optional()->sentence(),

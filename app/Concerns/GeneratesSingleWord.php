@@ -18,6 +18,6 @@ trait GeneratesSingleWord
 
     public function englishWord(): string
     {
-        return preg_replace('/[^a-zA-Z\s]/', '', fake()->word());
+        return preg_replace('/[^a-zA-Z\s]/', '', fake()->words(2, true));
     }
 }

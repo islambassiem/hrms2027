@@ -11,7 +11,7 @@ trait LeaveTransactionValidationRules
     /**
      * @return array<string, ValidationRule|array<mixed>|string>
      */
-    public function createRules()
+    public function createRules(): array
     {
         return [
             ...$this->baseRules(),
@@ -21,7 +21,7 @@ trait LeaveTransactionValidationRules
     /**
      * @return array<string, ValidationRule|array<mixed>|string>
      */
-    private function baseRules()
+    private function baseRules(): array
     {
         return [
             'employee_id' => ['required', 'integer', 'exists:employees,id'],
@@ -29,6 +29,7 @@ trait LeaveTransactionValidationRules
             'leave_request_id' => ['required', 'integer', 'exists:leave_requests,id'],
             'entry_type' => ['required', 'string', Rule::enum(LeaveTransactionTypeEnum::class)],
             'days' => ['required', 'integer'],
+            'pay_rate' => ['required', 'numeric', 'min:0', 'max:100'],
             'dedupe_key' => ['required', Rule::unique('leave_transactions', 'dedupe_key')],
             'note' => ['nullable', 'string', 'min:2', 'max:255'],
         ];
