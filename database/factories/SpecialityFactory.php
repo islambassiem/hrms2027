@@ -2,7 +2,7 @@
 
 namespace Database\Factories;
 
-use App\Concerns\GeneratesArabicText;
+use App\Concerns\GeneratesSingleWord;
 use App\Models\Speciality;
 use App\Models\SpecialityCategory;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class SpecialityFactory extends Factory
 {
-    use GeneratesArabicText;
+    use GeneratesSingleWord;
 
     /**
      * Define the model's default state.
@@ -22,7 +22,7 @@ class SpecialityFactory extends Factory
     public function definition(): array
     {
         return [
-            'name_en' => fake()->word(),
+            'name_en' => $this->englishWord(),
             'name_ar' => $this->arabicWord(),
             'category_id' => SpecialityCategory::factory(),
         ];

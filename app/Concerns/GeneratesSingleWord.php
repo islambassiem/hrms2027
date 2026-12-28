@@ -2,7 +2,7 @@
 
 namespace App\Concerns;
 
-trait GeneratesArabicText
+trait GeneratesSingleWord
 {
     protected array $words = [
         'كتاب', 'قلم', 'مدرسة', 'جامعة', 'سيارة', 'طائرة', 'مدينة', 'قرية',
@@ -14,5 +14,10 @@ trait GeneratesArabicText
     public function arabicWord(): string
     {
         return $this->words[fake()->numberBetween(0, \count($this->words) - 1)];
+    }
+
+    public function englishWord(): string
+    {
+        return preg_replace('/[^a-zA-Z\s]/', '', fake()->word());
     }
 }

@@ -18,7 +18,7 @@ class GenderFactory extends Factory
     public function definition(): array
     {
         return [
-            'name_en' => fake()->word(),
+            'name_en' => fake()->randomElement(['Male', 'Female']),
             'name_ar' => fake()->randomElement(['ذكر', 'أنثى']),
         ];
     }

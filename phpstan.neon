@@ -14,4 +14,4 @@ parameters:
 #        - '#PHPDoc tag @var#'
 #
     excludePaths:
-        - ./app/Concerns/GeneratesArabicText.php
+        - ./app/Concerns/GeneratesSingleWord.php

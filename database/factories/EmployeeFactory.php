@@ -2,7 +2,7 @@
 
 namespace Database\Factories;
 
-use App\Concerns\GeneratesArabicText;
+use App\Concerns\GeneratesSingleWord;
 use App\Enums\OrganizationalUnitTypeEnum;
 use App\Models\Category;
 use App\Models\Country;
@@ -22,7 +22,7 @@ use Illuminate\Http\UploadedFile;
  */
 class EmployeeFactory extends Factory
 {
-    use GeneratesArabicText;
+    use GeneratesSingleWord;
 
     /**
      * Define the model's default state.
@@ -36,15 +36,15 @@ class EmployeeFactory extends Factory
             'head_id' => null,
             'employee_code' => fake()->unique()->regexify('50[01][0-9]{3}'),
 
-            'first_name_ar' => fake('ar_SA')->firstName(),
+            'first_name_ar' => preg_replace('/[^\p{L}\p{N}\s]/u', '', fake('ar_SA')->firstName()),
             'middle_name_ar' => $this->arabicWord(),
             'third_name_ar' => $this->arabicWord(),
-            'last_name_ar' => fake('ar_SA')->lastName(),
+            'last_name_ar' => preg_replace('/[^\p{L}\p{N}\s]/u', '', fake('ar_SA')->lastName()),
 
             'first_name_en' => fake()->firstName(),
             'middle_name_en' => fake()->optional()->firstName(),
             'third_name_en' => fake()->optional()->firstName(),
-            'last_name_en' => fake()->lastName(),
+            'last_name_en' => preg_replace('/[^\p{L}\p{N}\s]/u', '', fake()->lastName()),
 
             'gender_id' => Gender::factory(),
             'marital_status_id' => fake()->boolean() ? MaritalStatus::factory() : null,

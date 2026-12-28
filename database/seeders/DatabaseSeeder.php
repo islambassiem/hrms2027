@@ -41,6 +41,9 @@ class DatabaseSeeder extends Seeder
             SickLeaveCycleSeeder::class,
             LeaveRequestSeeder::class,
             LeaveTransactionSeeder::class,
+            WorkflowSeeder::class,
+            WorkflowStepSeeder::class,
+            WorkflowActionSeeder::class,
         ]);
     }
 }

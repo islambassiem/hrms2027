@@ -2,7 +2,7 @@
 
 namespace Database\Factories;
 
-use App\Concerns\GeneratesArabicText;
+use App\Concerns\GeneratesSingleWord;
 use App\Enums\OrganizationalUnitTypeEnum;
 use App\Models\OrganizationalUnit;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class OrganizationalUnitFactory extends Factory
 {
-    use GeneratesArabicText;
+    use GeneratesSingleWord;
 
     /**
      * Define the model's default state.
@@ -22,7 +22,7 @@ class OrganizationalUnitFactory extends Factory
     public function definition(): array
     {
         return [
-            'name_en' => fake()->word(),
+            'name_en' => $this->englishWord(),
             'name_ar' => $this->arabicWord(),
             'type' => fake()->randomElement(OrganizationalUnitTypeEnum::cases()),
             'parent_id' => fake()->optional()->randomElement([]),

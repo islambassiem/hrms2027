@@ -2,7 +2,7 @@
 
 namespace Database\Factories;
 
-use App\Concerns\GeneratesArabicText;
+use App\Concerns\GeneratesSingleWord;
 use App\Enums\LeaveDayBasisEnum;
 use App\Enums\LeaveTypeMethodEnum;
 use App\Models\LeaveType;
@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class LeaveTypeFactory extends Factory
 {
-    use GeneratesArabicText;
+    use GeneratesSingleWord;
 
     /**
      * Define the model's default state.
@@ -23,7 +23,7 @@ class LeaveTypeFactory extends Factory
     public function definition(): array
     {
         return [
-            'name_en' => fake()->word(),
+            'name_en' => $this->englishWord(),
             'name_ar' => $this->arabicWord(),
             'method' => fake()->randomElement(LeaveTypeMethodEnum::cases())->value,
             'day_basis' => fake()->randomElement(LeaveDayBasisEnum::cases())->value,
