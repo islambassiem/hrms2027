@@ -44,6 +44,7 @@ class DatabaseSeeder extends Seeder
             WorkflowSeeder::class,
             WorkflowStepSeeder::class,
             WorkflowActionSeeder::class,
+            ShortLeaveRequestSeeder::class,
         ]);
     }
 }

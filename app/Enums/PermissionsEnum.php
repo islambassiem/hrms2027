@@ -214,4 +214,16 @@ enum PermissionsEnum: string
 
     case LEAVE_TRANSACTION_CREATE = 'create a leave transaction';
 
+    case SHORT_LEAVE_REQUEST_VIEW_ALL = 'view all short leave requests';
+
+    case SHORT_LEAVE_REQUEST_VIEW = 'view a short leave request';
+
+    case SHORT_LEAVE_REQUEST_CREATE = 'create a short leave request';
+
+    case SHORT_LEAVE_REQUEST_UPDATE = 'update a short leave request';
+
+    case SHORT_LEAVE_REQUEST_DELETE = 'delete a short leave request';
+
+    case SHORT_LEAVE_TRANSACTION_CREATE = 'create a short leave transaction';
+
 }
