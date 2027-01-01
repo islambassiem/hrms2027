@@ -14,6 +14,33 @@
 namespace App\Models{
 /**
  * @property int $id
+ * @property int $employee_id
+ * @property numeric $balance
+ * @property int|null $created_by
+ * @property int|null $updated_by
+ * @property \Carbon\CarbonImmutable|null $created_at
+ * @property \Carbon\CarbonImmutable|null $updated_at
+ * @property-read \App\Models\User|null $creator
+ * @property-read \App\Models\User|null $editor
+ * @property-read \App\Models\Employee $employee
+ * @method static \Database\Factories\AnnualLeaveBalanceFactory factory($count = null, $state = [])
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AnnualLeaveBalance newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AnnualLeaveBalance newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AnnualLeaveBalance query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AnnualLeaveBalance whereBalance($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AnnualLeaveBalance whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AnnualLeaveBalance whereCreatedBy($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AnnualLeaveBalance whereEmployeeId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AnnualLeaveBalance whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AnnualLeaveBalance whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|AnnualLeaveBalance whereUpdatedBy($value)
+ */
+	class AnnualLeaveBalance extends \Eloquent {}
+}
+
+namespace App\Models{
+/**
+ * @property int $id
  * @property string $name_en
  * @property string $name_ar
  * @property string|null $code
@@ -77,15 +104,42 @@ namespace App\Models{
 
 namespace App\Models{
 /**
+ * @property int $id
+ * @property int $employee_id
+ * @property string|null $name_en
+ * @property string|null $name_ar
+ * @property string $identification
+ * @property int $gender_id
+ * @property \Carbon\CarbonImmutable $date_of_birth
  * @property \App\Enums\FamilyRelationshipEnum $relationship
+ * @property int $has_insurance
+ * @property int $has_ticket
+ * @property int|null $created_by
+ * @property int|null $updated_by
+ * @property \Carbon\CarbonImmutable|null $created_at
+ * @property \Carbon\CarbonImmutable|null $updated_at
  * @property-read \App\Models\User|null $creator
  * @property-read \App\Models\User|null $editor
- * @property-read \App\Models\Employee|null $employee
+ * @property-read \App\Models\Employee $employee
  * @property-read mixed|null $name
  * @method static \Database\Factories\DependentFactory factory($count = null, $state = [])
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Dependent newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Dependent newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Dependent query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Dependent whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Dependent whereCreatedBy($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Dependent whereDateOfBirth($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Dependent whereEmployeeId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Dependent whereGenderId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Dependent whereHasInsurance($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Dependent whereHasTicket($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Dependent whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Dependent whereIdentification($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Dependent whereNameAr($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Dependent whereNameEn($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Dependent whereRelationship($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Dependent whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Dependent whereUpdatedBy($value)
  */
 	class Dependent extends \Eloquent {}
 }
@@ -191,6 +245,8 @@ namespace App\Models{
  * @property \Carbon\CarbonImmutable|null $updated_at
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Organization> $activeOrganization
  * @property-read int|null $active_organization_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\EmployeeAnnualLeaveEntitlement> $annualLeaveEntitlement
+ * @property-read int|null $annual_leave_entitlement_count
  * @property-read \App\Models\Category $category
  * @property-read \App\Models\User|null $creator
  * @property-read \App\Models\OrganizationalUnit $department
@@ -248,6 +304,38 @@ namespace App\Models{
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Employee whereUserId($value)
  */
 	class Employee extends \Eloquent {}
+}
+
+namespace App\Models{
+/**
+ * @property int $id
+ * @property int $employee_id
+ * @property int $days_per_year
+ * @property \Carbon\CarbonImmutable $effective_from
+ * @property \Carbon\CarbonImmutable|null $effective_to
+ * @property string|null $reason
+ * @property int|null $created_by
+ * @property int|null $updated_by
+ * @property \Carbon\CarbonImmutable|null $created_at
+ * @property \Carbon\CarbonImmutable|null $updated_at
+ * @property-read \App\Models\User|null $creator
+ * @property-read \App\Models\User|null $editor
+ * @method static \Database\Factories\EmployeeAnnualLeaveEntitlementFactory factory($count = null, $state = [])
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|EmployeeAnnualLeaveEntitlement newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|EmployeeAnnualLeaveEntitlement newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|EmployeeAnnualLeaveEntitlement query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|EmployeeAnnualLeaveEntitlement whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|EmployeeAnnualLeaveEntitlement whereCreatedBy($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|EmployeeAnnualLeaveEntitlement whereDaysPerYear($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|EmployeeAnnualLeaveEntitlement whereEffectiveFrom($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|EmployeeAnnualLeaveEntitlement whereEffectiveTo($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|EmployeeAnnualLeaveEntitlement whereEmployeeId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|EmployeeAnnualLeaveEntitlement whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|EmployeeAnnualLeaveEntitlement whereReason($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|EmployeeAnnualLeaveEntitlement whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|EmployeeAnnualLeaveEntitlement whereUpdatedBy($value)
+ */
+	class EmployeeAnnualLeaveEntitlement extends \Eloquent {}
 }
 
 namespace App\Models{
@@ -341,6 +429,160 @@ namespace App\Models{
  * @method static \Illuminate\Database\Eloquent\Builder<static>|IncludedSpecialization whereUpdatedBy($value)
  */
 	class IncludedSpecialization extends \Eloquent {}
+}
+
+namespace App\Models{
+/**
+ * @property int $id
+ * @property int $employee_id
+ * @property int $leave_type_id
+ * @property \Carbon\CarbonImmutable $start_date
+ * @property \Carbon\CarbonImmutable $end_date
+ * @property numeric $total_days
+ * @property \Carbon\CarbonImmutable|null $event_date
+ * @property \App\Enums\WorkflowStatusEnum $status
+ * @property string|null $reason
+ * @property int|null $created_by
+ * @property int|null $updated_by
+ * @property \Carbon\CarbonImmutable|null $created_at
+ * @property \Carbon\CarbonImmutable|null $updated_at
+ * @property-read \App\Models\User|null $creator
+ * @property-read \App\Models\User|null $editor
+ * @property-read \App\Models\Employee $employee
+ * @method static \Database\Factories\LeaveRequestFactory factory($count = null, $state = [])
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveRequest newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveRequest newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveRequest query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveRequest whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveRequest whereCreatedBy($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveRequest whereEmployeeId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveRequest whereEndDate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveRequest whereEventDate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveRequest whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveRequest whereLeaveTypeId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveRequest whereReason($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveRequest whereStartDate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveRequest whereStatus($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveRequest whereTotalDays($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveRequest whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveRequest whereUpdatedBy($value)
+ */
+	class LeaveRequest extends \Eloquent {}
+}
+
+namespace App\Models{
+/**
+ * @property int $id
+ * @property int $employee_id
+ * @property int $leave_type_id
+ * @property int|null $leave_request_id
+ * @property \App\Enums\LeaveTransactionTypeEnum $entry_type
+ * @property numeric $days
+ * @property int $pay_rate
+ * @property \Carbon\CarbonImmutable $transaction_date
+ * @property string|null $dedupe_key
+ * @property string|null $note
+ * @property int|null $created_by
+ * @property int|null $updated_by
+ * @property \Carbon\CarbonImmutable|null $created_at
+ * @property \Carbon\CarbonImmutable|null $updated_at
+ * @property-read \App\Models\User|null $creator
+ * @property-read \App\Models\User|null $editor
+ * @method static \Database\Factories\LeaveTransactionFactory factory($count = null, $state = [])
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveTransaction newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveTransaction newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveTransaction query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveTransaction whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveTransaction whereCreatedBy($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveTransaction whereDays($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveTransaction whereDedupeKey($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveTransaction whereEmployeeId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveTransaction whereEntryType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveTransaction whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveTransaction whereLeaveRequestId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveTransaction whereLeaveTypeId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveTransaction whereNote($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveTransaction wherePayRate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveTransaction whereTransactionDate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveTransaction whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveTransaction whereUpdatedBy($value)
+ */
+	class LeaveTransaction extends \Eloquent {}
+}
+
+namespace App\Models{
+/**
+ * @property int $id
+ * @property string $name_en
+ * @property string $name_ar
+ * @property string|null $code
+ * @property string $method
+ * @property string $day_basis
+ * @property numeric|null $days_per_event
+ * @property int|null $use_within_days
+ * @property int|null $max_times_in_service
+ * @property int $min_service_months
+ * @property string|null $gender
+ * @property int $requires_attachment
+ * @property int $is_active
+ * @property int|null $created_by
+ * @property int|null $updated_by
+ * @property \Carbon\CarbonImmutable|null $created_at
+ * @property \Carbon\CarbonImmutable|null $updated_at
+ * @property-read \App\Models\User|null $creator
+ * @property-read \App\Models\User|null $editor
+ * @property-read mixed|null $name
+ * @method static \Database\Factories\LeaveTypeFactory factory($count = null, $state = [])
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveType newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveType newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveType query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveType whereCode($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveType whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveType whereCreatedBy($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveType whereDayBasis($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveType whereDaysPerEvent($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveType whereGender($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveType whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveType whereIsActive($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveType whereMaxTimesInService($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveType whereMethod($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveType whereMinServiceMonths($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveType whereNameAr($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveType whereNameEn($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveType whereRequiresAttachment($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveType whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveType whereUpdatedBy($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveType whereUseWithinDays($value)
+ */
+	class LeaveType extends \Eloquent {}
+}
+
+namespace App\Models{
+/**
+ * @property int $id
+ * @property int $leave_type_id
+ * @property int $from_day
+ * @property int $to_day
+ * @property int $pay_percent
+ * @property int|null $created_by
+ * @property int|null $updated_by
+ * @property \Carbon\CarbonImmutable|null $created_at
+ * @property \Carbon\CarbonImmutable|null $updated_at
+ * @method static \Database\Factories\LeaveTypeTierFactory factory($count = null, $state = [])
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveTypeTier newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveTypeTier newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveTypeTier query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveTypeTier whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveTypeTier whereCreatedBy($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveTypeTier whereFromDay($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveTypeTier whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveTypeTier whereLeaveTypeId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveTypeTier wherePayPercent($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveTypeTier whereToDay($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveTypeTier whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|LeaveTypeTier whereUpdatedBy($value)
+ */
+	class LeaveTypeTier extends \Eloquent {}
 }
 
 namespace App\Models{
@@ -459,7 +701,7 @@ namespace App\Models{
  * @property int|null $included_specialty_id
  * @property string|null $institution_name
  * @property string|null $college_name
- * @property int|null $scientific_degree_id
+ * @property int $scientific_degree_id
  * @property \Carbon\CarbonImmutable|null $graduation_date
  * @property int|null $graduation_country_id
  * @property int $is_last_qualification
@@ -482,7 +724,7 @@ namespace App\Models{
  * @property-read \App\Models\Speciality $major
  * @property-read \App\Models\Speciality|null $minor
  * @property-read \App\Models\QualificationGrade|null $rating
- * @property-read \App\Models\ScientificDegree|null $scientificDegree
+ * @property-read \App\Models\ScientificDegree $scientificDegree
  * @property-read \App\Models\StudyType|null $studyType
  * @method static \Database\Factories\QualificationFactory factory($count = null, $state = [])
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Qualification newModelQuery()
@@ -605,6 +847,69 @@ namespace App\Models{
  * @method static \Illuminate\Database\Eloquent\Builder<static>|ScientificDegree whereUpdatedBy($value)
  */
 	class ScientificDegree extends \Eloquent {}
+}
+
+namespace App\Models{
+/**
+ * @property int $id
+ * @property int $employee_id
+ * @property \App\Enums\ShortLeaveRequestTypeEnum $type
+ * @property \Carbon\CarbonImmutable $date
+ * @property \Carbon\CarbonImmutable $from
+ * @property \Carbon\CarbonImmutable $to
+ * @property \App\Enums\WorkflowStatusEnum $status
+ * @property int|null $created_by
+ * @property int|null $updated_by
+ * @property \Carbon\CarbonImmutable|null $created_at
+ * @property \Carbon\CarbonImmutable|null $updated_at
+ * @property-read \App\Models\User|null $creator
+ * @property-read \App\Models\User|null $editor
+ * @property-read \App\Models\Employee $employee
+ * @method static \Database\Factories\ShortLeaveRequestFactory factory($count = null, $state = [])
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ShortLeaveRequest newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ShortLeaveRequest newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ShortLeaveRequest query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ShortLeaveRequest whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ShortLeaveRequest whereCreatedBy($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ShortLeaveRequest whereDate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ShortLeaveRequest whereEmployeeId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ShortLeaveRequest whereFrom($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ShortLeaveRequest whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ShortLeaveRequest whereStatus($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ShortLeaveRequest whereTo($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ShortLeaveRequest whereType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ShortLeaveRequest whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|ShortLeaveRequest whereUpdatedBy($value)
+ */
+	class ShortLeaveRequest extends \Eloquent {}
+}
+
+namespace App\Models{
+/**
+ * @property int $id
+ * @property int $employee_id
+ * @property \Carbon\CarbonImmutable $starts_on
+ * @property \Carbon\CarbonImmutable|null $ends_on
+ * @property int|null $created_by
+ * @property int|null $updated_by
+ * @property \Carbon\CarbonImmutable|null $created_at
+ * @property \Carbon\CarbonImmutable|null $updated_at
+ * @property-read \App\Models\User|null $creator
+ * @property-read \App\Models\User|null $editor
+ * @method static \Database\Factories\SickLeaveCycleFactory factory($count = null, $state = [])
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|SickLeaveCycle newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|SickLeaveCycle newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|SickLeaveCycle query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|SickLeaveCycle whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|SickLeaveCycle whereCreatedBy($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|SickLeaveCycle whereEmployeeId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|SickLeaveCycle whereEndsOn($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|SickLeaveCycle whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|SickLeaveCycle whereStartsOn($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|SickLeaveCycle whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|SickLeaveCycle whereUpdatedBy($value)
+ */
+	class SickLeaveCycle extends \Eloquent {}
 }
 
 namespace App\Models{
@@ -773,5 +1078,109 @@ namespace App\Models{
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User withoutTeam($teams)
  */
 	class User extends \Eloquent {}
+}
+
+namespace App\Models{
+/**
+ * @property int $id
+ * @property string $name_en
+ * @property string $name_ar
+ * @property string|null $code
+ * @property int $sort_order
+ * @property int|null $created_by
+ * @property int|null $updated_by
+ * @property \Carbon\CarbonImmutable|null $created_at
+ * @property \Carbon\CarbonImmutable|null $updated_at
+ * @property-read \App\Models\User|null $creator
+ * @property-read \App\Models\User|null $editor
+ * @property-read mixed|null $name
+ * @method static \Database\Factories\WorkflowFactory factory($count = null, $state = [])
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Workflow newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Workflow newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Workflow query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Workflow whereCode($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Workflow whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Workflow whereCreatedBy($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Workflow whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Workflow whereNameAr($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Workflow whereNameEn($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Workflow whereSortOrder($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Workflow whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Workflow whereUpdatedBy($value)
+ */
+	class Workflow extends \Eloquent {}
+}
+
+namespace App\Models{
+/**
+ * @property int $id
+ * @property int $workflow_step_id
+ * @property string $actionable_type
+ * @property int $actionable_id
+ * @property int $actor_id
+ * @property int $role_id
+ * @property \App\Enums\WorkflowStatusEnum $action
+ * @property string|null $comment
+ * @property int|null $created_by
+ * @property int|null $updated_by
+ * @property \Carbon\CarbonImmutable|null $created_at
+ * @property \Carbon\CarbonImmutable|null $updated_at
+ * @property-read \App\Models\User|null $creator
+ * @property-read \App\Models\User|null $editor
+ * @method static \Database\Factories\WorkflowActionFactory factory($count = null, $state = [])
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkflowAction newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkflowAction newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkflowAction query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkflowAction whereAction($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkflowAction whereActionableId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkflowAction whereActionableType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkflowAction whereActorId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkflowAction whereComment($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkflowAction whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkflowAction whereCreatedBy($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkflowAction whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkflowAction whereRoleId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkflowAction whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkflowAction whereUpdatedBy($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkflowAction whereWorkflowStepId($value)
+ */
+	class WorkflowAction extends \Eloquent {}
+}
+
+namespace App\Models{
+/**
+ * @property int $id
+ * @property int $workflow_id
+ * @property string $name_en
+ * @property string $name_ar
+ * @property string|null $code
+ * @property string|null $description
+ * @property int $step_order
+ * @property int $role_id
+ * @property int|null $created_by
+ * @property int|null $updated_by
+ * @property \Carbon\CarbonImmutable|null $created_at
+ * @property \Carbon\CarbonImmutable|null $updated_at
+ * @property-read \App\Models\User|null $creator
+ * @property-read \App\Models\User|null $editor
+ * @property-read mixed|null $name
+ * @method static \Database\Factories\WorkflowStepFactory factory($count = null, $state = [])
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkflowStep newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkflowStep newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkflowStep query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkflowStep whereCode($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkflowStep whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkflowStep whereCreatedBy($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkflowStep whereDescription($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkflowStep whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkflowStep whereNameAr($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkflowStep whereNameEn($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkflowStep whereRoleId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkflowStep whereStepOrder($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkflowStep whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkflowStep whereUpdatedBy($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkflowStep whereWorkflowId($value)
+ */
+	class WorkflowStep extends \Eloquent {}
 }
 

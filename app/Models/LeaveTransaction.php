@@ -19,7 +19,7 @@ class LeaveTransaction extends Model
     {
         return [
             'entry_type' => LeaveTransactionTypeEnum::class,
-            'effective_date' => 'immutable_datetime',
+            'transaction_date' => 'immutable_datetime',
         ];
     }
 }

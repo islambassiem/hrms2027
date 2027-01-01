@@ -27,7 +27,7 @@ it('creates a leave transaction model', function (): void {
         ->and($created->entry_type)->toBe($payload->entry_type)
         ->and($created->days)->toBe((float) $payload->days)
         ->and($created->pay_rate)->toBe($payload->pay_rate)
-        ->and($created->transacion_date->is($now))->toBeTrue()
+        ->and($created->transaction_date->is($now))->toBeTrue()
         ->and($created->dedupe_key)->toBe("{$payload->entry_type->value}:{$payload->employee_id}:{$now->format('Y-m')}")
         ->and($created->notes)->toBe($payload->notes);
 });

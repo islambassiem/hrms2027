@@ -34,7 +34,7 @@ class EmployeeFactory extends Factory
         return [
             'user_id' => User::factory(),
             'head_id' => null,
-            'employee_code' => fake()->unique()->regexify('50[01][0-9]{3}'),
+            'employee_code' => fake()->unique()->regexify('50[0-9][0-9]{3}'),
 
             'first_name_ar' => preg_replace('/[^\p{L}\p{N}\s]/u', '', fake('ar_SA')->firstName()),
             'middle_name_ar' => $this->arabicWord(),
@@ -64,7 +64,7 @@ class EmployeeFactory extends Factory
             'joining_date' => $joiningDate = CarbonImmutable::parse(fake()->dateTimeBetween(now(), '+10 years')),
             'resignation_date' => fake()->randomElement([null, $joiningDate->addYears(random_int(1, 5))]),
 
-            'home_telephone_number' => fake()->randomElement([null, fake()->phoneNumber()]),
+            'home_telephone_number' => fake()->randomElement([null, substr(fake()->phoneNumber(), 0, 15)]),
             'home_country_identity' => fake()->randomElement([null, fake()->numerify('##########')]),
 
             'is_active' => fake()->boolean(70),

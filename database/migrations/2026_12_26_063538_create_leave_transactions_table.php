@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('entry_type');
             $table->decimal('days', 8, 4);
             $table->unsignedTinyInteger('pay_rate')->default(0);
-            $table->date('transacion_date');
+            $table->date('transaction_date');
             $table->string('dedupe_key')->nullable();
             $table->string('note')->nullable();
             $table->foreignId('created_by')->nullable()->constrained('users');
@@ -29,7 +29,7 @@ return new class extends Migration
             $table->index([
                 'employee_id',
                 'leave_type_id',
-                'effective_date',
+                'transaction_date',
             ], 'ledger_balance_idx');
 
             $table->unique([

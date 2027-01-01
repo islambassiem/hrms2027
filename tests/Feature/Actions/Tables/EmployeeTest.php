@@ -81,10 +81,6 @@ dataset('invalid employee data', [
     ...invalidArabicString('middle_name_ar', 2, 30, false),
     ...invalidArabicString('third_name_ar', 2, 30, false),
     ...invalidArabicString('last_name_ar', 2, 30),
-    'invalid prefix' => [
-        ['employee_code' => '502123'],
-    ],
-
     'too short' => [
         ['employee_code' => '50012'],
     ],

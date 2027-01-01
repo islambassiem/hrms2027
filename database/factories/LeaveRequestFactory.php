@@ -26,7 +26,7 @@ class LeaveRequestFactory extends Factory
             'leave_type_id' => LeaveType::factory(),
             'start_date' => $startDate = CarbonImmutable::parse(fake()->date()),
             'end_date' => $endDate = $startDate->addDays(fake()->numberBetween(1, 30)),
-            'total_days' => $startDate->diff($endDate),
+            'total_days' => $startDate->diff($endDate)->days,
             'event_date' => fake()->boolean() ? CarbonImmutable::parse(fake()->date()) : null,
             'status' => fake()->randomElement(WorkflowStatusEnum::cases()),
             'reason' => fake()->optional()->sentence(),

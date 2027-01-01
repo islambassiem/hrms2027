@@ -28,7 +28,7 @@ class CreateLeaveTransactionAction
 
         $now = CarbonImmutable::now();
 
-        $payload['transacion_date'] = $now;
+        $payload['transaction_date'] = $now;
         $payload['dedupe_key'] = "{$this->data->entry_type->value}:{$this->data->employee_id}:{$now->format('Y-m')}";
 
         Validator::make(

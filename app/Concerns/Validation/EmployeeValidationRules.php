@@ -20,7 +20,7 @@ trait EmployeeValidationRules
             ...$this->baseRules(),
             'user_id' => ['required', 'integer', 'exists:users,id'],
             'email' => [...$this->emailRules(), Rule::unique('employees', 'email')],
-            'employee_code' => ['required', 'string', 'regex:/^50[01][0-9]{3}$/', Rule::unique('employees', 'employee_code')],
+            'employee_code' => ['required', 'string', 'regex:/^50[0-9][0-9]{3}$/', Rule::unique('employees', 'employee_code')],
         ];
     }
 
@@ -32,7 +32,7 @@ trait EmployeeValidationRules
         return [
             ...$this->baseRules(),
             'email' => [...$this->emailRules(), Rule::unique('employees', 'email')->ignore($employee->id)],
-            'employee_code' => ['required', 'string', 'regex:/^50[01][0-9]{3}$/', Rule::unique('employees', 'employee_code')->ignore($employee->id)],
+            'employee_code' => ['required', 'string', 'regex:/^50[0-9][0-9]{3}$/', Rule::unique('employees', 'employee_code')->ignore($employee->id)],
         ];
     }
 
